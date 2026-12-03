@@ -256,8 +256,8 @@ td.editing-cell{padding:3px 4px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav::before{background:var(--sf)}}
 /* 從主畫面開啟（全螢幕）時，狀態列下方會有一段模糊區，把標題列再往下移，避免文字被糊掉 */
 @media (display-mode: standalone){
-  .nav{padding-top:calc(env(safe-area-inset-top,0px) + 44px)}
-  .nav::before{height:calc(env(safe-area-inset-top,0px) + 44px)}
+  .nav{padding-top:calc(env(safe-area-inset-top,0px) + 30px)}
+  .nav::before{height:calc(env(safe-area-inset-top,0px) + 30px)}
   .nav-inner{position:relative;z-index:1}
 }
 .container{padding-bottom:calc(80px + env(safe-area-inset-bottom,0))}
