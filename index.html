@@ -336,6 +336,18 @@ td.editing-cell{padding:3px 4px}
 .fee-sel{border:1px solid var(--bd);border-radius:4px;padding:3px;font-size:13px;background:var(--sf);color:var(--tx)}
 .fee-year{font-size:11px;color:var(--tx3);margin-left:4px}
 
+.bp-tap{cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.bp-tap:hover{background:var(--acl)}
+.be-note{display:block;font-size:11px;color:var(--ac);margin-top:2px}
+.de-form input:disabled{opacity:.55}
+.sv-card{cursor:pointer;grid-column:1/-1}
+.sv-card .card-value.pos{color:var(--gn)}.sv-card .card-value.neg{color:var(--rd)}
+.sv-card .bp-track{margin:8px 0 6px}
+.sv-edit{float:right;font-size:11px;color:var(--ac);font-weight:600}
+.sv-set{font-size:14px;color:var(--ac);font-weight:600;margin-top:6px}
+.sv-year{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--tx2);margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)}
+.sv-year span:last-child{font-weight:700}
+.sv-ytrack{height:6px!important}
 /* ── phone ── */
 @media (max-width:640px){
   body{font-size:14px}
@@ -349,7 +361,7 @@ td.editing-cell{padding:3px 4px}
   .brand{min-width:0;flex-wrap:wrap;row-gap:0}
   .tabs{grid-row:2}
   .tab,.nav-edit,.nav-theme,.nav-reload,.yr-btn,.btn{-webkit-tap-highlight-color:transparent}
-  #dash-cards>.card:nth-child(4){grid-column:1/-1}
+  #dash-cards>.card:nth-child(4),#dash-cards>.sv-card{grid-column:1/-1}
   .tabs{grid-column:1/-1;margin:0 -14px;padding:2px 14px 10px;gap:6px}
   .tab{padding:6px 14px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);font-size:13px}
   .tab.active{background:var(--ac);border-color:var(--ac);color:#fff}
@@ -804,7 +816,8 @@ function spendCalc(){
   const feeM=Math.round(feesPerYear()/12);
   const subM=store.subs.reduce((a,x)=>a+(x.cycle==='年'?Math.round(x.amt/12):x.amt),0);
   const fix=recM+feeM+subM;
-  return {avg,rec,recM,feeM,subM,fix,can:avg-fix,months:past.length};
+  const save=savingGoal();
+  return {avg,rec,recM,feeM,subM,fix,save,can:avg-fix-save,months:past.length};
 }
 
 function removeBudgetItem(i){
@@ -824,9 +837,10 @@ function renderDashboard(){
   const cm=todayYM();const lm=store.monthly.find(m=>m.date===cm)||newMonth(cm);const ln=net(lm);
   document.getElementById('dash-cards').innerHTML=`
     <div class="card accent"><div class="card-label">淨資產</div><div class="card-value">${F(bs.tA-bs.tL)}</div><div class="card-sub">資產 ${F(bs.tA)} − 負債 ${F(bs.tL)}</div></div>
-    <div class="card green"><div class="card-label">每月可花費上限</div><div class="card-value">${F(sp.can)}</div><div class="card-sub">月收入 ${F(sp.avg)} − 固定 ${F(sp.fix)}</div></div>
+    <div class="card green"><div class="card-label">每月可花費上限</div><div class="card-value">${F(sp.can)}</div><div class="card-sub">月收入 ${F(sp.avg)} − 固定 ${F(sp.fix)}${sp.save?` − 存款 ${F(sp.save)}`:''}</div></div>
     <div class="card"><div class="card-label">每日可花費</div><div class="card-value">${F(Math.round(sp.can/30))}</div><div class="card-sub">月額 ÷ 30 天</div></div>
-    <div class="card ${ln>=0?'green':'red'}"><div class="card-label">本月（${cm}）收支</div><div class="card-value">${F(ln)}</div><div class="card-sub">入 ${F(income(lm))} − 出 ${F(expense(lm))}</div></div>`;
+    <div class="card ${ln>=0?'green':'red'}"><div class="card-label">本月（${cm}）收支</div><div class="card-value">${F(ln)}</div><div class="card-sub">入 ${F(income(lm))} − 出 ${F(expense(lm))}</div></div>
+    ${savingCard(cm,ln)}`;
 
   // Yearly bar chart (pure CSS)
   const aY=years.filter(y=>(byYear[y]||[]).some(m=>m.salary>0));
@@ -1256,6 +1270,7 @@ function renderBudget(){
       <div class="brow"><span class="label">固定應繳月攤</span><span>-${F(fM)}</span></div>
       <div class="brow"><span class="label">訂閱月費</span><span>-${F(subM)}</span></div>
       <div class="brow" style="font-weight:600"><span>每月固定支出</span><span>${F(fix)}</span></div>
+      <div class="brow bp-tap" onclick="editSavingGoal()"><span class="label">每月計畫存款<i class="auto-tag">點我設定</i></span><span>-${F(sp.save)}</span></div>
       <div class="highlight-box"><div class="big">${F(can)}</div><div class="sub">每月可花費上限 — 每日約 ${F(Math.round(can/30))}</div></div></div>
     <div class="budget-card"><h3>定期應繳<span class="fee-hint">年繳、季繳都可以</span></h3>
       ${store.budget.annualFees.map((f,i)=>editMode?`<div class="brow fee-row">
@@ -1428,15 +1443,15 @@ function renderBudgetProgress(){
   const m=store.monthly.find(x=>x.date===ym)||newMonth(ym);
   const cat=expenseCatalog();
   const skip=new Set(['mortgage','credit','car'].concat(getRecurring().map(r=>r.key)));  // 固定支出看上面的清單
-  const rows=store.budget.items.map(b=>{const c=cat.find(x=>x.name===b.name);return c&&b.amt>0&&!skip.has(c.key)?{name:b.name,budget:b.amt,used:Number(m[c.key])||0}:null;}).filter(Boolean);
+  const rows=store.budget.items.map((b,bi)=>{const c=cat.find(x=>x.name===b.name);return c&&b.amt>0&&!skip.has(c.key)?{name:b.name,budget:b.amt,used:Number(m[c.key])||0,key:c.key,bi}:null;}).filter(Boolean);
   if(!rows.length){box.style.display='none';return;}
   box.style.display='';
   const tb=rows.reduce((a,r)=>a+r.budget,0),tu=rows.reduce((a,r)=>a+r.used,0);
   const bar=(used,budget)=>{const r=budget>0?used/budget:0;const cls=r>1?'over':r>=.8?'warn':'ok';
     return `<div class="bp-track"><div class="bp-fill ${cls}" style="width:${Math.min(100,Math.round(r*100))}%"></div></div>`;};
   box.innerHTML=`<h4 class="bp-head">${ym.replace('/','年')}月 預算進度<span class="bp-sum ${tu>tb?'neg':''}">${F(tu)} / ${F(tb)}</span></h4>`+
-    rows.map(r=>{const left=r.budget-r.used;return `<div class="bp-row"><div class="bp-top"><span>${escHtml(r.name)}</span><span class="bp-num"><b>${F(r.used)}</b> / ${F(r.budget)}<em class="${left<0?'neg':''}">${left<0?'超支 '+F(-left):'剩 '+F(left)}</em></span></div>${bar(r.used,r.budget)}</div>`;}).join('')+
-    `<p class="bp-note">預算可在「預算設定」修改；房貸等固定支出不列入，請看快捷記帳的固定支出清單。</p>`;
+    rows.map(r=>{const left=r.budget-r.used;return `<div class="bp-row bp-tap" onclick="editBudgetRow(${r.bi},'${r.key}')"><div class="bp-top"><span>${escHtml(r.name)}</span><span class="bp-num"><b>${F(r.used)}</b> / ${F(r.budget)}<em class="${left<0?'neg':''}">${left<0?'超支 '+F(-left):'剩 '+F(left)}</em></span></div>${bar(r.used,r.budget)}</div>`;}).join('')+
+    `<p class="bp-note">點任何一行可以修改預算或本月金額；房貸等固定支出不列入，請看快捷記帳的固定支出清單。</p>`;
 }
 
 
@@ -1626,6 +1641,74 @@ function saveDailyCats(){
   if(!list.length){showToast('至少要有一個分類');return;}
   const seen=new Set();for(const c of list){if(seen.has(c.name)){showToast('分類「'+c.name+'」重複了');return;}seen.add(c.name);}
   store.settings=Object.assign({},store.settings,{dailyCats:list});
+  closeModal();saveData();
+}
+
+
+function editBudgetRow(bi,key){
+  const b=store.budget.items[bi];if(!b)return;
+  const ym=quickMonth||todayYM();
+  const m=store.monthly.find(x=>x.date===ym);
+  const used=m?(Number(m[key])||0):0;
+  const fromDaily=key==='living'&&hasDaily(m);
+  const md=document.getElementById('modal');
+  md.innerHTML=`<h3>${escHtml(b.name)}</h3>
+    <div class="de-form">
+      <label>每月預算<input id="be-b" inputmode="decimal" value="${Number(b.amt)||''}" placeholder="0"></label>
+      <label>${ym.replace('/','年')}月 實際金額${fromDaily?'<span class="be-note">由每日記帳加總，請在「記一筆」修改</span>':''}
+        <input id="be-u" inputmode="decimal" value="${used||''}" placeholder="0"${fromDaily?' disabled':''}></label>
+    </div>
+    <div class="modal-btns"><button type="button" class="btn btn-outline" onclick="closeModal()">取消</button><button type="button" class="btn btn-primary" onclick="saveBudgetRow(${bi},'${key}')">儲存</button></div>`;
+  document.getElementById('modal-bg').classList.add('show');
+  setTimeout(()=>{const i=document.getElementById('be-b');if(i)i.focus();},100);
+}
+function saveBudgetRow(bi,key){
+  const b=store.budget.items[bi];if(!b)return closeModal();
+  b.amt=parseFloat(document.getElementById('be-b').value)||0;
+  const u=document.getElementById('be-u');
+  if(u&&!u.disabled){
+    const ym=quickMonth||todayYM();
+    const v=parseFloat(u.value)||0;
+    let m=store.monthly.find(x=>x.date===ym);
+    if(!m&&v){m=monthFor(ym);}
+    if(m)m[key]=v;
+  }
+  closeModal();saveData();
+}
+
+
+// ═══ 每月計畫存款 ═══
+function savingGoal(){return Number((store.settings||{}).savingGoal)||0;}
+function savingCard(cm,ln){
+  const g=savingGoal();
+  if(!g)return `<div class="card sv-card sv-empty" onclick="editSavingGoal()"><div class="card-label">每月計畫存款</div><div class="sv-set">還沒設定，點這裡設定每個月想存多少</div></div>`;
+  const y=cm.slice(0,4);
+  const ms=store.monthly.filter(m=>m.date.startsWith(y)&&m.date<=cm);
+  const nMonths=Math.max(1,ms.length);   // 只算有記帳的月份
+  const ySaved=ms.reduce((a,m)=>a+net(m),0),yTarget=g*nMonths;
+  const r=Math.max(0,Math.min(1,ln/g)),done=ln>=g;
+  const yr=Math.max(0,Math.min(1,ySaved/yTarget));
+  return `<div class="card sv-card" onclick="editSavingGoal()">
+    <div class="card-label">本月存款目標 ${F(g)}<span class="sv-edit">修改</span></div>
+    <div class="card-value ${done?'pos':ln<0?'neg':''}">${F(ln)}</div>
+    <div class="bp-track"><div class="bp-fill ${done?'ok':'warn'}" style="width:${Math.round(r*100)}%"></div></div>
+    <div class="card-sub">${done?`已達成，多存了 ${F(ln-g)}`:`還差 ${F(g-ln)}`}　·　本月目前的收支就是能存下的錢</div>
+    <div class="sv-year"><span>${y}年累計：已存 ${F(ySaved)} / 目標 ${F(yTarget)}（${nMonths} 個月）</span><span class="${ySaved>=yTarget?'pos':''}">${Math.round(yr*100)}%</span></div>
+    <div class="bp-track sv-ytrack"><div class="bp-fill ${ySaved>=yTarget?'ok':'warn'}" style="width:${Math.round(yr*100)}%"></div></div>
+  </div>`;
+}
+function editSavingGoal(){
+  const md=document.getElementById('modal');
+  md.innerHTML=`<h3>每月計畫存款</h3>
+    <p>每個月想先存下多少錢？設定後，「每月可花費上限」會先扣掉這筆，剩下的才是可以花的。</p>
+    <div class="de-form"><label>每月存款金額<input id="sg-v" inputmode="decimal" value="${savingGoal()||''}" placeholder="例如 15000"></label></div>
+    <div class="modal-btns"><button type="button" class="btn btn-outline" onclick="closeModal()">取消</button><button type="button" class="btn btn-primary" onclick="saveSavingGoal()">儲存</button></div>`;
+  document.getElementById('modal-bg').classList.add('show');
+  setTimeout(()=>{const i=document.getElementById('sg-v');if(i)i.focus();},100);
+}
+function saveSavingGoal(){
+  const v=Math.max(0,parseFloat(document.getElementById('sg-v').value)||0);
+  store.settings=Object.assign({},store.settings,{savingGoal:v});
   closeModal();saveData();
 }
 
