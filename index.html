@@ -330,6 +330,12 @@ td.editing-cell{padding:3px 4px}
 .modal{max-height:90vh;overflow:auto}
 @media (max-width:640px){.dl-note,.modal .dc-row input{font-size:16px}}
 
+.fee-hint{font-size:11px;font-weight:400;color:var(--tx3);margin-left:8px}
+.fee-row{gap:6px;align-items:center}
+.fee-ctl{display:flex;align-items:center;gap:4px}
+.fee-sel{border:1px solid var(--bd);border-radius:4px;padding:3px;font-size:13px;background:var(--sf);color:var(--tx)}
+.fee-year{font-size:11px;color:var(--tx3);margin-left:4px}
+
 /* ── phone ── */
 @media (max-width:640px){
   body{font-size:14px}
@@ -698,7 +704,7 @@ function yearSummary(y,byYear){
   const ms=byYear[y]||[];const sal=ms.reduce((s,m)=>s+m.salary,0);const tra=ms.reduce((s,m)=>s+(m.transport||0),0);const oth=ms.reduce((s,m)=>s+customSum(m,'+'),0);const fun=ms.reduce((s,m)=>s+m.fund,0);const bon=ms.reduce((s,m)=>s+(m.bonus||0),0);
   const exp=ms.reduce((s,m)=>s+expense(m),0);const inv=(store.securities.find(s=>s.year==+y)||{});
   const invT=(inv.q1||0)+(inv.q2||0)+(inv.q3||0)+(inv.q4||0)+(inv.us||0)+(inv.div||0);
-  const fee=store.budget.annualFees.reduce((s,f)=>s+f.amt,0);
+  const fee=feesPerYear();
   return{year:y,salary:sal,transport:tra,other:oth,fund:fun,bonus:bon,expense:exp,invest:invT,annualFee:fee,balance:sal+tra+oth+fun+bon+invT-exp-fee,months:ms.length};
 }
 function inp(val,dataKey,idx,field,w){
@@ -795,11 +801,17 @@ function spendCalc(){
   const avg=past.length?Math.round(past.reduce((a,m)=>a+(m.salary||0)+(m.transport||0),0)/past.length):0;
   const rec=getRecurring();
   const recM=rec.reduce((a,r)=>a+r.amount,0);
-  const feeM=Math.round(store.budget.annualFees.reduce((a,f)=>a+f.amt,0)/12);
+  const feeM=Math.round(feesPerYear()/12);
   const subM=store.subs.reduce((a,x)=>a+(x.cycle==='年'?Math.round(x.amt/12):x.amt),0);
   const fix=recM+feeM+subM;
   return {avg,rec,recM,feeM,subM,fix,can:avg-fix,months:past.length};
 }
+
+// 定期應繳：每期金額 × 一年幾期
+const FEE_CYCLES=[['年','每年',1],['半年','每半年',2],['季','每季',4],['月','每月',12]];
+const feeTimes=c=>(FEE_CYCLES.find(x=>x[0]===(c||'年'))||FEE_CYCLES[0])[2];
+const feeYear=f=>(Number(f.amt)||0)*feeTimes(f.cycle);
+function feesPerYear(){return store.budget.annualFees.reduce((a,f)=>a+feeYear(f),0);}
 
 // ═══ DASHBOARD ═══
 function renderDashboard(){
@@ -1203,7 +1215,7 @@ function renderDividends(){
 // ═══ BUDGET (editable) ═══
 function renderBudget(){
   const bt=store.budget.items.reduce((s,b)=>s+b.amt,0);
-  const ft=store.budget.annualFees.reduce((s,f)=>s+f.amt,0);const fM=Math.round(ft/12);
+  const ft=feesPerYear();const fM=Math.round(ft/12);
   const subM=store.subs.reduce((s,x)=>s+(x.cycle==='年'?Math.round(x.amt/12):x.amt),0);
   const subTotal=store.subs.reduce((s,x)=>s+x.amt,0);
   const sp=spendCalc();const avg=sp.avg,fix=sp.fix,can=sp.can;
@@ -1237,8 +1249,14 @@ function renderBudget(){
       <div class="brow"><span class="label">訂閱月費</span><span>-${F(subM)}</span></div>
       <div class="brow" style="font-weight:600"><span>每月固定支出</span><span>${F(fix)}</span></div>
       <div class="highlight-box"><div class="big">${F(can)}</div><div class="sub">每月可花費上限 — 每日約 ${F(Math.round(can/30))}</div></div></div>
-    <div class="budget-card"><h3>每年固定應繳</h3>
-      ${store.budget.annualFees.map((f,i)=>`<div class="brow"><span class="label">${f.name}</span>${EF(f.amt,`store.budget.annualFees[${i}].amt=parseFloat(this.value)||0;markDirty();renderBudget()`)}</div>`).join('')}
+    <div class="budget-card"><h3>定期應繳<span class="fee-hint">年繳、季繳都可以</span></h3>
+      ${store.budget.annualFees.map((f,i)=>editMode?`<div class="brow fee-row">
+          <input value="${escAttr(f.name)}" ${inpN} onchange="store.budget.annualFees[${i}].name=this.value;markDirty()">
+          <span class="fee-ctl"><input inputmode="decimal" value="${Number(f.amt)||''}" placeholder="0" ${inpSt} onchange="store.budget.annualFees[${i}].amt=parseFloat(this.value)||0;markDirty();renderBudget()">
+          <select class="fee-sel" onchange="store.budget.annualFees[${i}].cycle=this.value;markDirty();renderBudget()">${FEE_CYCLES.map(c=>`<option value="${c[0]}"${(f.cycle||'年')===c[0]?' selected':''}>/ ${c[0]}</option>`).join('')}</select>
+          <span class="bs-del" onclick="store.budget.annualFees.splice(${i},1);markDirty();renderBudget()">✕</span></span></div>`
+        :`<div class="brow"><span class="label">${escHtml(f.name)}</span><span>${F(f.amt)} / ${f.cycle||'年'}${(f.cycle||'年')!=='年'?`<small class="fee-year">（一年 ${F(feeYear(f))}）</small>`:''}</span></div>`).join('')}
+      ${editMode?`<div style="margin:8px 0"><button class="btn btn-outline" onclick="store.budget.annualFees.push({name:'新項目',amt:0,cycle:'年'});markDirty();renderBudget()">＋ 新增項目</button></div>`:''}
       <div class="brow" style="font-weight:700;border-top:2px solid var(--bd);padding-top:10px"><span>年度合計</span><span>${F(ft)}</span></div>
       <div class="brow"><span class="label">月攤金額</span><span>${F(fM)}</span></div></div>
     <div class="budget-card"><h3>資產負債</h3>
