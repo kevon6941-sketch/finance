@@ -807,6 +807,10 @@ function spendCalc(){
   return {avg,rec,recM,feeM,subM,fix,can:avg-fix,months:past.length};
 }
 
+function removeBudgetItem(i){
+  const b=store.budget.items[i];if(!b)return;
+  showConfirm('確定刪除預算項目「'+escHtml(b.name)+'」？',()=>{store.budget.items.splice(i,1);markDirty();renderBudget();try{renderDashboard();}catch(e){}});
+}
 // 定期應繳：每期金額 × 一年幾期
 const FEE_CYCLES=[['年','每年',1],['半年','每半年',2],['季','每季',4],['月','每月',12]];
 const feeTimes=c=>(FEE_CYCLES.find(x=>x[0]===(c||'年'))||FEE_CYCLES[0])[2];
@@ -1225,7 +1229,11 @@ function renderBudget(){
   const inpN='style="width:100px;text-align:left;border:1px solid var(--bd);border-radius:4px;padding:3px 6px;font-size:14px;background:var(--sf);color:var(--tx)"';
   document.getElementById('budget-grid').innerHTML=`
     <div class="budget-card"><h3>每月預算設定</h3>
-      ${store.budget.items.map((b,i)=>`<div class="brow"><span class="label">${b.name}</span>${EF(b.amt,`store.budget.items[${i}].amt=parseFloat(this.value)||0;markDirty();renderBudget()`)}</div>`).join('')}
+      ${store.budget.items.map((b,i)=>editMode?`<div class="brow fee-row">
+          <input value="${escAttr(b.name)}" ${inpN} onchange="store.budget.items[${i}].name=this.value.trim();markDirty()">
+          <span class="fee-ctl"><input inputmode="decimal" value="${Number(b.amt)||''}" placeholder="0" ${inpSt} onchange="store.budget.items[${i}].amt=parseFloat(this.value)||0;markDirty();renderBudget()">
+          <span class="bs-del" onclick="removeBudgetItem(${i})">✕</span></span></div>`
+        :`<div class="brow"><span class="label">${escHtml(b.name)}</span><span>${F(b.amt)}</span></div>`).join('')}
       <div class="brow" style="font-weight:700;border-top:2px solid var(--bd);padding-top:10px"><span>每月預算合計</span><span>${F(bt)}</span></div>
       ${editMode?`<div style="margin-top:10px"><button class="btn btn-outline" onclick="store.budget.items.push({name:'新項目',amt:0});markDirty();renderBudget()">＋ 新增項目</button></div>`:''}</div>
     <div class="budget-card"><h3>每月訂閱付款</h3>
