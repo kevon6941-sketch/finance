@@ -411,7 +411,7 @@ td.editing-cell{padding:3px 4px}
   <p id="lock-msg">請輸入存取金鑰</p>
   <input id="lock-input" type="password" autocomplete="current-password" placeholder="存取金鑰">
   <button class="btn btn-primary" type="submit">開啟</button>
-  <p class="lock-hint">金鑰是你在 Apps Script「Code.gs」最上面設定的 ACCESS_KEY。輸入一次後，這台裝置會記住。</p>
+  <p class="lock-hint">金鑰是你在 Apps Script「專案設定 → 指令碼屬性」裡設定的 ACCESS_KEY。輸入一次後，這台裝置會記住。</p>
 </form></div>
 <script>
 // ═══ THEME ═══
@@ -498,7 +498,7 @@ function gsRun(fn,...args){
     .then(j=>{if(!j||!j.ok)throw new Error((j&&j.error)||'server');return j.result;});
 }
 // ── 金鑰畫面 ──
-const LOCK_MSG={bad_key:'金鑰不正確，請再試一次',no_key_set:'還沒設定金鑰：請先在 Apps Script 的 Code.gs 設定 ACCESS_KEY 並部署新版本',locked:'錯誤次數太多，請 10 分鐘後再試',net:'連不到試算表，請確認網路後再試'};
+const LOCK_MSG={bad_key:'金鑰不正確，請再試一次',no_key_set:'還沒設定金鑰：請到 Apps Script「專案設定」→「指令碼屬性」新增 ACCESS_KEY（至少 8 個字）',locked:'錯誤次數太多，請 10 分鐘後再試',net:'連不到試算表，請確認網路後再試'};
 function showLock(code){
   const el=document.getElementById('lock');if(!el)return;
   el.classList.add('show');
