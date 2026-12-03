@@ -266,6 +266,60 @@ td.editing-cell{padding:3px 4px}
 .lock-box .btn{width:100%;justify-content:center;padding:12px;font-size:16px;border-radius:12px}
 .lock-hint{font-size:12px;color:var(--tx3);margin-top:16px;line-height:1.6}
 
+/* ── 每日記帳 ── */
+.dl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.dl-title{font-size:15px;font-weight:700;color:var(--tx2)}
+.dl-dates{display:flex;align-items:center;gap:6px}
+.dl-date{position:relative;display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:18px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;background:var(--sf)}
+.dl-date small{font-size:11px;font-weight:700;color:var(--ac);border:1px solid var(--ac);border-radius:6px;padding:0 4px}
+.dl-date small.bk{color:var(--or);border-color:var(--or)}
+.dl-amt{display:flex;align-items:center;gap:6px;height:54px;border:2px solid var(--ac);border-radius:12px;padding:0 14px;background:var(--sf)}
+.dl-amt span{color:var(--tx3);font-size:16px;font-weight:600}
+.dl-amt input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:var(--tx);font-size:24px;font-weight:700}
+.dl-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dl-chip{border:1px solid var(--bd);border-radius:16px;padding:5px 13px;font-size:13px;color:var(--tx2);background:var(--sf);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dl-chip.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.dl-chip.dl-manage{border-style:dashed;color:var(--tx3)}
+.dl-subs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding:8px;border-radius:12px;background:var(--sf2)}
+.dl-sc{border:1px solid var(--bd);border-radius:14px;padding:4px 11px;font-size:13px;color:var(--tx2);background:var(--sf);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dl-sc.on{border-color:var(--ac);color:var(--ac);font-weight:700;background:var(--acl)}
+.dl-note{width:100%;margin-top:8px;height:42px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;font-size:15px;background:var(--sf);color:var(--tx)}
+.dl-add{width:100%;justify-content:center;margin-top:10px;padding:12px;font-size:16px;border-radius:12px}
+.dl-bud{margin-top:14px;border-top:1px solid var(--bd);padding-top:12px}
+.dl-main{font-size:13px;color:var(--tx2);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;margin-bottom:8px}
+.dl-left{font-size:22px;color:var(--gn)}
+.dl-left.neg{color:var(--rd)}
+.dl-per{margin-left:auto}.dl-per b{font-size:17px;color:var(--tx)}
+.dl-sub{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--tx3);margin-top:6px}
+.dl-today,.dl-day{margin-top:12px}
+.dl-th{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--tx2);padding:6px 0 4px;border-bottom:1px solid var(--bd)}
+.dl-th span:last-child{color:var(--tx)}
+.dl-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;background:none;border:none;border-bottom:1px solid var(--bd);color:var(--tx);font:inherit;font-size:14px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dl-item:last-child{border-bottom:none}
+.dl-tag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.dl-tag.c0{background:var(--acl);color:var(--ac)}.dl-tag.c1{background:var(--orb);color:var(--or)}.dl-tag.c2{background:var(--gnb);color:var(--gn)}.dl-tag.c3{background:var(--rdb);color:var(--rd)}.dl-tag.c4{background:var(--sf2);color:var(--tx2)}
+.dl-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-a{font-weight:600;font-variant-numeric:tabular-nums}
+.dl-detail>summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;font-weight:700;color:var(--tx2);list-style:none;-webkit-tap-highlight-color:transparent}
+.dl-detail>summary::-webkit-details-marker{display:none}
+.dl-detail>summary span:first-child::before{content:'';display:inline-block;width:7px;height:7px;border:solid var(--tx3);border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:10px;vertical-align:2px;transition:transform .15s}
+.dl-detail[open]>summary span:first-child::before{transform:rotate(45deg)}
+.dl-tot{font-size:13px;color:var(--tx)}
+.dl-cats{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.dl-cat{font-size:12px;border-radius:8px;padding:4px 9px;background:var(--sf2);color:var(--tx2)}
+.dl-cat b{color:var(--tx);margin-left:5px}
+.dl-hint{font-size:11px;color:var(--tx3);margin-top:12px}
+.qe-ro{border:1px dashed var(--bd);border-radius:8px;padding:7px 10px;font-size:14px;text-align:right;color:var(--tx2);background:var(--sf2)}
+.de-form label{display:block;font-size:12px;color:var(--tx3);margin-bottom:10px}
+.de-form input,.de-form select{display:block;width:100%;margin:4px 0 0!important;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:16px;background:var(--sf);color:var(--tx)}
+.dc-list{max-height:50vh;overflow:auto}
+.dc-row{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.modal .dc-row input{margin:0;padding:7px 9px;font-size:14px}
+.modal .dc-row .dc-name{width:84px;flex-shrink:0}
+.modal .dc-row .dc-subs{flex:1;min-width:0}
+.modal{max-height:90vh;overflow:auto}
+@media (max-width:640px){.dl-note,.modal .dc-row input{font-size:16px}}
+
 /* ── phone ── */
 @media (max-width:640px){
   body{font-size:14px}
@@ -339,7 +393,7 @@ td.editing-cell{padding:3px 4px}
 <div class="nav-actions"><button class="btn btn-outline nav-reload" onclick="reloadPage()">重整</button><button class="btn btn-outline nav-theme" onclick="toggleTheme()">深色</button><button class="btn btn-outline btn-edit nav-edit" onclick="toggleEdit()">編輯</button></div>
 </div></nav>
 <div class="container">
-<div class="page active" id="dashboard"><div class="cards" id="dash-cards"></div><div class="chart-box" id="quick-entry" style="display:none"></div><div class="chart-box" id="budget-progress"></div><div class="chart-box" id="chart-yearly"></div><div class="chart-box" id="chart-monthly"></div></div>
+<div class="page active" id="dashboard"><div class="chart-box dl-box" id="daily-box"></div><div class="chart-box" id="daily-detail" style="display:none"></div><div class="cards" id="dash-cards"></div><div class="chart-box" id="quick-entry" style="display:none"></div><div class="chart-box" id="budget-progress"></div><div class="chart-box" id="chart-yearly"></div><div class="chart-box" id="chart-monthly"></div></div>
 <div class="page" id="monthly"><div class="section-title">每月收支明細<span class="tap-hint">點數字即可修改，改完自動儲存</span></div><div class="toolbar"><div class="year-filter" id="month-years"></div><button class="btn btn-primary edit-only" onclick="addMonth()">＋ 新增月份</button><button class="btn btn-primary" id="btn-save-monthly" style="display:none" onclick="saveData()">儲存變更</button></div><div class="tbl-wrap"><table id="tbl-monthly"></table></div></div>
 <div class="page" id="yearly"><div class="section-title">年度收支總覽</div><div class="tbl-wrap"><table id="tbl-yearly"></table></div></div>
 <div class="page" id="salary"><div class="section-title">年度薪資結構</div><div class="toolbar"><button class="btn btn-primary" id="btn-save-sal" style="display:none" onclick="saveData()">儲存變更</button></div><div id="salary-struct"></div><div style="margin-top:24px"><h3 style="font-size:16px;font-weight:700;margin-bottom:16px">年度薪資統計</h3></div><div class="salary-cards" id="salary-cards"></div></div>
@@ -652,6 +706,7 @@ function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').
 function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 function quickSet(key,val,isText){
   let m=store.monthly.find(x=>x.date===quickMonth);
+  if(key==='living'&&hasDaily(m)){showToast('生活支出由每日記帳加總');renderDashboard();return;}
   if(!m){
     m=newMonth(quickMonth);
     store.monthly.push(m);
@@ -809,7 +864,9 @@ function renderDashboard(){
   const fixedF=expenseAll.filter(f=>recKeys.has(f.key)||LOAN_KEYS.includes(f.key));
   const varF=expenseAll.filter(f=>!fixedF.includes(f));
   const sumOf=fs=>fs.reduce((a,f)=>a+(Number(curM[f.key])||0),0);
-  const field=(f,sign)=>{const val=Number(curM[f.key])?curM[f.key]:'';
+  const field=(f,sign)=>{
+    if(f.key==='living'&&hasDaily(curM))return `<div><label class="qe-lab">${escHtml(f.label)}<span class="qe-sign neg">−</span><i class="auto-tag">每日記帳</i></label><div class="qe-ro">${F(curM.living)}</div></div>`;
+    const val=Number(curM[f.key])?curM[f.key]:'';
     return `<div><label class="qe-lab">${escHtml(f.label)}<span class="qe-sign ${sign==='+'?'pos':'neg'}">${sign==='+'?'+':'−'}</span></label>
       <input inputmode="decimal" placeholder="0" class="qe-input" value="${escAttr(val)}" onchange="quickSet('${f.key}',this.value,false)"></div>`;};
   const section=(title,color,sum,sign,fs)=>`<div class="qe-sec"><div class="qe-sec-t"><span class="qe-bar" style="background:${color}"></span>${title}<span class="qe-sec-sum ${sign==='+'?'pos':'neg'}">${sign==='+'?'+':'−'} ${F(sum)}</span></div>
@@ -831,6 +888,7 @@ function renderDashboard(){
     <div class="qe-foot"><span class="qe-sum">本月收支 <b>${FS(net(curM))}</b></span><span class="qe-auto">填完一格就會自動儲存</span></div>`;
   qe.innerHTML=qh;
   renderBudgetProgress();
+  try{renderDaily();renderDailyDetail();}catch(e){console.error(e);}
 }
 
 // ═══ MONTHLY (editable) ═══
@@ -1379,6 +1437,157 @@ function restoreBackup(id,time){
   });
 }
 
+
+// ═══ 每日記帳 ═══
+const DEFAULT_DAILY_CATS=[
+  {name:'餐飲',subs:['早餐','午餐','晚餐','甜點','咖啡']},
+  {name:'交通',subs:['加油','停車','高鐵','ETAG']},
+  {name:'日用',subs:['超市','藥妝','家用品']},
+  {name:'娛樂',subs:['電影','購物','旅遊','聚餐']},
+  {name:'其他',subs:[]}
+];
+let dailyDate='',dailyCat='',dailySub='',dailyDraft={amt:'',note:''},dailyDetailOpen=false;
+const p2=n=>String(n).padStart(2,'0');
+const WD='日一二三四五六';
+function todayISO(){const n=new Date();return n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate());}
+function isoToYM(iso){return iso.slice(0,4)+'/'+iso.slice(5,7);}
+function dayLabel(iso,long){const d=new Date(iso+'T00:00:00');return (long?`${d.getMonth()+1}月${d.getDate()}日`:`${d.getMonth()+1}/${d.getDate()}`)+`（${WD[d.getDay()]}）`;}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function dailyCats(){const c=(store.settings||{}).dailyCats;return Array.isArray(c)&&c.length?c:DEFAULT_DAILY_CATS;}
+function hasDaily(m){return !!(m&&Array.isArray(m.daily)&&m.daily.length);}
+function syncLiving(m){if(!m)return;if(hasDaily(m))m.living=m.daily.reduce((a,e)=>a+(Number(e.amt)||0),0);else if(Array.isArray(m.daily)){m.living=0;}}
+function monthFor(ym){let m=store.monthly.find(x=>x.date===ym);if(!m){m=newMonth(ym);store.monthly.push(m);store.monthly.sort((a,b)=>a.date.localeCompare(b.date));}return m;}
+// 第一次在某個月用每日記帳：原本手填的生活支出轉成一筆，金額不會不見
+function ensureDaily(m){
+  if(hasDaily(m))return;
+  m.daily=[];
+  if(Number(m.living)>0)m.daily.push({id:uid(),d:m.date.replace('/','-')+'-01',amt:Number(m.living),cat:'其他',sub:'',note:'之前記的生活支出'});
+}
+function catColor(name){const i=dailyCats().findIndex(c=>c.name===name);return 'c'+((i<0?4:i)%5);}
+function catText(e){return escHtml(e.cat||'其他')+(e.sub?'・'+escHtml(e.sub):'');}
+function addDaily(){
+  const amt=parseFloat(String(dailyDraft.amt).replace(/,/g,''));
+  if(!(amt>0)){showToast('請輸入金額');const i=document.getElementById('dl-amt');if(i)i.focus();return;}
+  const m=monthFor(isoToYM(dailyDate));
+  ensureDaily(m);
+  m.daily.push({id:uid(),d:dailyDate,amt,cat:dailyCat,sub:dailySub,note:(dailyDraft.note||'').trim()});
+  syncLiving(m);
+  dailyDraft={amt:'',note:''};
+  saveData();
+}
+function pickDay(v){if(/^\d{4}-\d{2}-\d{2}$/.test(v||'')){dailyDate=v;renderDaily();renderDailyDetail();}}
+function openDayPicker(){
+  const i=document.getElementById('dl-date');
+  if(i){try{i.showPicker();return;}catch(e){}i.focus();i.click();return;}
+  showPrompt('記在哪一天？','例如 2026-12-03',v=>pickDay(String(v).replace(/\//g,'-')));
+}
+function dailyEntryRow(e){
+  return `<button type="button" class="dl-item" onclick="editDaily('${e.id}')"><span class="dl-tag ${catColor(e.cat)}">${catText(e)}</span><span class="dl-n">${escHtml(e.note||'')}</span><span class="dl-a">${F(e.amt)}</span></button>`;
+}
+function renderDaily(){
+  const box=document.getElementById('daily-box');if(!box)return;
+  if(!dailyDate)dailyDate=todayISO();
+  const cats=dailyCats();
+  if(!cats.find(c=>c.name===dailyCat))dailyCat=(cats[0]||{}).name||'其他';
+  const cat=cats.find(c=>c.name===dailyCat)||{subs:[]};const subs=cat.subs||[];
+  if(dailySub&&!subs.includes(dailySub))dailySub='';
+  const now=todayISO(),isToday=dailyDate===now,ym=isoToYM(dailyDate),curYM=isoToYM(now);
+  const m=store.monthly.find(x=>x.date===ym);
+  const spent=m?(Number(m.living)||0):0;
+  const budget=Number((store.budget.items.find(b=>b.name==='生活支出')||{}).amt)||0;
+  const dim=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate();
+  const daysLeft=ym===curYM?dim-new Date().getDate()+1:(ym>curYM?dim:0);
+  const left=budget-spent,mLabel=(+ym.slice(5,7))+'月';
+  let bud;
+  if(budget>0){
+    const r=Math.min(1,spent/budget),cls=spent>budget?'over':r>=.8?'warn':'ok';
+    const main=left>=0?`${ym===curYM?'本月':mLabel}生活費還剩 <b class="dl-left">${F(left)}</b>${daysLeft>0?`<span class="dl-per">平均每天可花 <b>${F(Math.floor(left/daysLeft))}</b></span>`:''}`
+                      :`${ym===curYM?'本月':mLabel}生活費<b class="dl-left neg">超支 ${F(-left)}</b>`;
+    bud=`<div class="dl-bud"><div class="dl-main">${main}</div><div class="bp-track"><div class="bp-fill ${cls}" style="width:${Math.round(r*100)}%"></div></div>
+      <div class="dl-sub"><span>已花 ${F(spent)} / 預算 ${F(budget)}</span><span>${daysLeft>0?`剩 ${daysLeft} 天${ym===curYM?'（含今天）':''}`:'這個月已結束'}</span></div></div>`;
+  }else{
+    bud=`<div class="dl-bud"><div class="dl-main">${mLabel}生活費已花 <b class="dl-left">${F(spent)}</b></div><div class="dl-sub"><span>到「預算設定」設定生活支出預算，就會顯示每天可花多少</span></div></div>`;
+  }
+  const dayEntries=(m&&m.daily||[]).filter(e=>e.d===dailyDate);
+  const dayTotal=dayEntries.reduce((a,e)=>a+(Number(e.amt)||0),0);
+  box.innerHTML=`
+    <div class="dl-head"><span class="dl-title">記一筆</span>
+      <div class="dl-dates">${isToday?'':`<button type="button" class="qm-today" onclick="dailyDate=todayISO();renderDaily();renderDailyDetail()">今天</button>`}
+      <div class="dl-date" onclick="openDayPicker()">${dayLabel(dailyDate,true)}<small class="${isToday?'':'bk'}">${isToday?'今天':'補記'}</small>
+        ${MONTH_INPUT_OK?`<input type="date" class="qm-input" id="dl-date" value="${dailyDate}" onclick="event.stopPropagation();try{this.showPicker()}catch(e){}" onchange="pickDay(this.value)">`:''}</div></div></div>
+    <div class="dl-amt"><span>$</span><input id="dl-amt" inputmode="decimal" placeholder="0" value="${escAttr(dailyDraft.amt)}" oninput="dailyDraft.amt=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();addDaily();}"></div>
+    <div class="dl-chips">${cats.map(c=>`<button type="button" class="dl-chip${c.name===dailyCat?' on':''}" onclick="dailyCat='${escAttr(c.name).replace(/'/g,"\\'")}';dailySub='';renderDaily()">${escHtml(c.name)}</button>`).join('')}
+      <button type="button" class="dl-chip dl-manage" onclick="openDailyCats()">管理分類</button></div>
+    ${subs.length?`<div class="dl-subs">${subs.map(x=>`<button type="button" class="dl-sc${x===dailySub?' on':''}" onclick="dailySub=dailySub==='${escAttr(x).replace(/'/g,"\\'")}'?'':'${escAttr(x).replace(/'/g,"\\'")}';renderDaily()">${escHtml(x)}</button>`).join('')}</div>`:''}
+    <input class="dl-note" id="dl-note" placeholder="備註（選填）" value="${escAttr(dailyDraft.note)}" oninput="dailyDraft.note=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();addDaily();}">
+    <button type="button" class="btn btn-primary dl-add" onclick="addDaily()">記一筆</button>
+    ${bud}
+    ${dayEntries.length?`<div class="dl-today"><div class="dl-th"><span>${isToday?'今天':dayLabel(dailyDate)}</span><span>${F(dayTotal)}</span></div>${dayEntries.map(dailyEntryRow).join('')}</div>`:''}`;
+}
+function renderDailyDetail(){
+  const box=document.getElementById('daily-detail');if(!box)return;
+  const ym=isoToYM(dailyDate||todayISO());const m=store.monthly.find(x=>x.date===ym);
+  if(!hasDaily(m)){box.style.display='none';return;}
+  box.style.display='';
+  const list=m.daily.slice().sort((a,b)=>b.d.localeCompare(a.d)||0);
+  const byCat={};list.forEach(e=>{const k=e.cat||'其他';byCat[k]=(byCat[k]||0)+(Number(e.amt)||0);});
+  const days=[];list.forEach(e=>{let g=days.find(x=>x.d===e.d);if(!g){g={d:e.d,items:[]};days.push(g);}g.items.push(e);});
+  box.innerHTML=`<details class="dl-detail"${dailyDetailOpen?' open':''} ontoggle="dailyDetailOpen=this.open">
+    <summary><span>${+ym.slice(5,7)}月 每日明細</span><span class="dl-tot">共 ${F(m.living)}</span></summary>
+    <div class="dl-cats">${Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="dl-cat">${escHtml(k)}<b>${F(v)}</b></span>`).join('')}</div>
+    ${days.map(g=>`<div class="dl-day"><div class="dl-th"><span>${dayLabel(g.d)}</span><span>${F(g.items.reduce((a,e)=>a+(Number(e.amt)||0),0))}</span></div>${g.items.map(dailyEntryRow).join('')}</div>`).join('')}
+    <p class="dl-hint">點任何一筆可以修改或刪除。這個月的生活支出由每日記帳自動加總。</p></details>`;
+}
+function findDaily(id){for(const m of store.monthly){const i=(m.daily||[]).findIndex(e=>e.id===id);if(i>=0)return {m,i,e:m.daily[i]};}return null;}
+function editDaily(id){
+  const f=findDaily(id);if(!f)return;const e=f.e;const cats=dailyCats();
+  const subOpts=c=>['',...((cats.find(x=>x.name===c)||{}).subs||[])].map(x=>`<option value="${escAttr(x)}"${x===(e.sub||'')?' selected':''}>${x?escHtml(x):'（不選）'}</option>`).join('');
+  const md=document.getElementById('modal');
+  md.innerHTML=`<h3>修改這一筆</h3>
+    <div class="de-form">
+      <label>日期<input type="date" id="de-d" value="${e.d}"></label>
+      <label>金額<input id="de-a" inputmode="decimal" value="${e.amt}"></label>
+      <label>分類<select id="de-c">${cats.map(c=>`<option${c.name===e.cat?' selected':''}>${escHtml(c.name)}</option>`).join('')}${cats.find(c=>c.name===e.cat)?'':`<option selected>${escHtml(e.cat||'其他')}</option>`}</select></label>
+      <label>細項<select id="de-s">${subOpts(e.cat)}</select></label>
+      <label>備註<input id="de-n" value="${escAttr(e.note||'')}"></label>
+    </div>
+    <div class="modal-btns"><button type="button" class="btn btn-outline" style="color:var(--rd);margin-right:auto" onclick="deleteDaily('${id}')">刪除</button><button type="button" class="btn btn-outline" onclick="closeModal()">取消</button><button type="button" class="btn btn-primary" onclick="saveDailyEdit('${id}')">儲存</button></div>`;
+  document.getElementById('modal-bg').classList.add('show');
+  document.getElementById('de-c').onchange=function(){document.getElementById('de-s').innerHTML=['',...((cats.find(x=>x.name===this.value)||{}).subs||[])].map(x=>`<option value="${escAttr(x)}">${x?escHtml(x):'（不選）'}</option>`).join('');};
+}
+function saveDailyEdit(id){
+  const f=findDaily(id);if(!f)return closeModal();
+  const d=document.getElementById('de-d').value,amt=parseFloat(document.getElementById('de-a').value);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){showToast('日期不正確');return;}
+  if(!(amt>0)){showToast('請輸入金額');return;}
+  const e=Object.assign({},f.e,{d,amt,cat:document.getElementById('de-c').value,sub:document.getElementById('de-s').value,note:document.getElementById('de-n').value.trim()});
+  if(isoToYM(d)===f.m.date){f.m.daily[f.i]=e;syncLiving(f.m);}
+  else{f.m.daily.splice(f.i,1);syncLiving(f.m);const t=monthFor(isoToYM(d));ensureDaily(t);t.daily.push(e);syncLiving(t);}
+  closeModal();saveData();
+}
+function deleteDaily(id){
+  const f=findDaily(id);if(!f)return closeModal();
+  showConfirm(`確定刪除「${catText(f.e)}　${F(f.e.amt)}」？`,()=>{f.m.daily.splice(f.i,1);syncLiving(f.m);saveData();});
+}
+function dcRow(c){return `<div class="dc-row"><input class="dc-name" value="${escAttr(c.name)}" placeholder="分類名稱"><input class="dc-subs" value="${escAttr((c.subs||[]).join('、'))}" placeholder="細項，用頓號分開（可留空）"><button type="button" class="bs-del" onclick="this.parentNode.remove()">✕</button></div>`;}
+function addDcRow(){const l=document.getElementById('dc-list');l.insertAdjacentHTML('beforeend',dcRow({name:'',subs:[]}));const r=l.lastElementChild;r.querySelector('.dc-name').focus();}
+function openDailyCats(){
+  const cats=dailyCats();const row=dcRow;
+  const md=document.getElementById('modal');
+  md.innerHTML=`<h3>管理分類</h3><p style="margin-bottom:10px">細項用頓號「、」分開，例如：早餐、午餐、晚餐。</p>
+    <div class="dc-list" id="dc-list">${cats.map(row).join('')}</div>
+    <button type="button" class="btn btn-outline" style="margin:4px 0 14px" onclick="addDcRow()">＋ 新增分類</button>
+    <div class="modal-btns"><button type="button" class="btn btn-outline" onclick="closeModal()">取消</button><button type="button" class="btn btn-primary" onclick="saveDailyCats()">儲存</button></div>`;
+  document.getElementById('modal-bg').classList.add('show');
+}
+function saveDailyCats(){
+  const list=[...document.querySelectorAll('#dc-list .dc-row')].map(r=>({name:r.querySelector('.dc-name').value.trim(),subs:r.querySelector('.dc-subs').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean)})).filter(c=>c.name);
+  if(!list.length){showToast('至少要有一個分類');return;}
+  const seen=new Set();for(const c of list){if(seen.has(c.name)){showToast('分類「'+c.name+'」重複了');return;}seen.add(c.name);}
+  store.settings=Object.assign({},store.settings,{dailyCats:list});
+  closeModal();saveData();
+}
+
 // ═══ QUICK MONTH NAV ═══
 const MONTH_INPUT_OK=(()=>{try{const i=document.createElement('input');i.setAttribute('type','month');return i.type==='month';}catch(e){return false;}})();
 function shiftQuickMonth(n){quickMonth=ymAdd(quickMonth||todayYM(),n);renderDashboard();}
@@ -1416,6 +1625,7 @@ function numEdit(td,coll,idx,field){
 // ═══ 每月收支表：點一下就能改 ═══
 function cellEdit(td,gi,field,isText){
   if(td.querySelector('input'))return;
+  if(field==='living'&&hasDaily(store.monthly[gi])){showToast('這個月的生活支出由每日記帳加總，請到總覽的「記一筆」修改');return;}
   const m=store.monthly[gi];if(!m)return;
   const old=isText?(m[field]||''):(Number(m[field])||0);
   td.classList.add('editing-cell');
