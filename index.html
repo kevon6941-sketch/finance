@@ -275,9 +275,11 @@ td.editing-cell{padding:3px 4px}
 .lock-hint{font-size:12px;color:var(--tx3);margin-top:16px;line-height:1.6}
 
 /* ── 每日記帳 ── */
-.dl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.dl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;min-height:28px}
 .dl-title{font-size:15px;font-weight:700;color:var(--tx2)}
-.dl-dates{display:flex;align-items:center;gap:6px}
+.dl-nav{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+.dl-nav .dl-date{flex:1;max-width:240px;justify-content:center;height:40px;border-radius:20px}
+.dl-nav .qm-arrow{width:40px;height:40px;font-size:22px;flex-shrink:0}
 .dl-date{position:relative;display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:18px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;background:var(--sf)}
 .dl-date small{font-size:11px;font-weight:700;color:var(--ac);border:1px solid var(--ac);border-radius:6px;padding:0 4px}
 .dl-date small.bk{color:var(--or);border-color:var(--or)}
@@ -1483,6 +1485,7 @@ function addDaily(){
   dailyDraft={amt:'',note:''};
   saveData();
 }
+function shiftDay(n){const d=new Date((dailyDate||todayISO())+'T00:00:00');d.setDate(d.getDate()+n);dailyDate=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());renderDaily();renderDailyDetail();}
 function pickDay(v){if(/^\d{4}-\d{2}-\d{2}$/.test(v||'')){dailyDate=v;renderDaily();renderDailyDetail();}}
 function openDayPicker(){
   const i=document.getElementById('dl-date');
@@ -1520,9 +1523,13 @@ function renderDaily(){
   const dayTotal=dayEntries.reduce((a,e)=>a+(Number(e.amt)||0),0);
   box.innerHTML=`
     <div class="dl-head"><span class="dl-title">記一筆</span>
-      <div class="dl-dates">${isToday?'':`<button type="button" class="qm-today" onclick="dailyDate=todayISO();renderDaily();renderDailyDetail()">今天</button>`}
-      <div class="dl-date" onclick="openDayPicker()">${dayLabel(dailyDate,true)}<small class="${isToday?'':'bk'}">${isToday?'今天':'補記'}</small>
-        ${MONTH_INPUT_OK?`<input type="date" class="qm-input" id="dl-date" value="${dailyDate}" onclick="event.stopPropagation();try{this.showPicker()}catch(e){}" onchange="pickDay(this.value)">`:''}</div></div></div>
+      ${isToday?'':`<button type="button" class="qm-today" onclick="dailyDate=todayISO();renderDaily();renderDailyDetail()">回到今天</button>`}</div>
+    <div class="dl-nav">
+      <button type="button" class="qm-arrow" onclick="shiftDay(-1)" aria-label="前一天">‹</button>
+      <div class="dl-date" onclick="openDayPicker()">${dayLabel(dailyDate,true)}<small class="${isToday?'':'bk'}">${isToday?'今天':(dailyDate>now?'預記':'補記')}</small>
+        ${MONTH_INPUT_OK?`<input type="date" class="qm-input" id="dl-date" value="${dailyDate}" onclick="event.stopPropagation();try{this.showPicker()}catch(e){}" onchange="pickDay(this.value)">`:''}</div>
+      <button type="button" class="qm-arrow" onclick="shiftDay(1)" aria-label="後一天">›</button>
+    </div>
     <div class="dl-amt"><span>$</span><input id="dl-amt" inputmode="decimal" placeholder="0" value="${escAttr(dailyDraft.amt)}" oninput="dailyDraft.amt=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();addDaily();}"></div>
     <div class="dl-chips">${cats.map(c=>`<button type="button" class="dl-chip${c.name===dailyCat?' on':''}" onclick="dailyCat='${escAttr(c.name).replace(/'/g,"\\'")}';dailySub='';renderDaily()">${escHtml(c.name)}</button>`).join('')}
       <button type="button" class="dl-chip dl-manage" onclick="openDailyCats()">管理分類</button></div>
