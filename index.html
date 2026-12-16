@@ -581,6 +581,22 @@ td.editing-cell{padding:3px 4px}
   .dash-side .card-value{font-size:20px}
   .dl-title::before,.qe-title::before,.bp-head::before,#chart-yearly h4::before,#chart-monthly h4::before,.due-head::before{width:28px;height:28px;margin-right:8px}
 }
+
+/* 年度曲線圖 */
+.yc-svg{display:block;overflow:visible;margin-top:4px}
+.yc-grid{stroke:var(--bd);stroke-width:1}
+.yc-zero{stroke:var(--tx3);stroke-width:1;stroke-dasharray:4 4}
+.yc-sel{stroke:var(--tx3);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+.yc-area{fill:var(--gn);opacity:.08}
+.yc-yr{font-size:12px;fill:var(--tx3);font-family:inherit}
+.yc-yr.on{fill:var(--tx);font-weight:700}
+.yc-info{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px;padding:10px 14px;background:var(--sf2);border-radius:12px;font-size:13px}
+.yc-year{font-family:var(--art);font-weight:700;font-size:15px}
+.yc-item{display:flex;align-items:center;gap:6px}
+.yc-dot{width:9px;height:9px;border-radius:50%}
+.yc-l{color:var(--tx2)}
+.yc-item b{font-weight:700}
+.yc-hint,.yc-empty{font-size:11px;color:var(--tx3);margin-top:6px}
 </style>
 </head>
 <body>
@@ -1055,21 +1071,7 @@ function renderDashboard(){
   // Yearly bar chart (pure CSS)
   const aY=years.filter(y=>(byYear[y]||[]).some(m=>m.salary>0));
   const sums=aY.map(y=>yearSummary(y,byYear));
-  const maxVal=Math.max(...sums.map(s=>Math.max(s.salary,s.expense,Math.abs(s.balance))),1);
-  let yc=`<h4>年度收支比較</h4><div class="legend"><div class="legend-item"><div class="legend-dot" style="background:var(--sky)"></div>薪資</div><div class="legend-item"><div class="legend-dot" style="background:var(--rd)"></div>支出</div><div class="legend-item"><div class="legend-dot" style="background:var(--gn)"></div>結餘</div></div><div class="css-bars">`;
-  sums.forEach(s=>{
-    const h1=Math.max(2,Math.round(s.salary/maxVal*barMax()));
-    const h2=Math.max(2,Math.round(s.expense/maxVal*barMax()));
-    const h3=Math.max(2,Math.round(Math.abs(s.balance)/maxVal*barMax()));
-    const c3=s.balance>=0?'var(--gn)':'var(--rd)';
-    yc+=`<div class="css-bar-group"><div class="bars">
-      <div class="css-bar" style="height:${h1}px;background:var(--sky)"><span class="tip">${F(s.salary)}</span></div>
-      <div class="css-bar" style="height:${h2}px;background:var(--rd)"><span class="tip">${F(s.expense)}</span></div>
-      <div class="css-bar" style="height:${h3}px;background:${c3}"><span class="tip">${F(s.balance)}</span></div>
-    </div><div class="css-bar-label">${s.year}</div></div>`;
-  });
-  yc+=`</div>`;
-  document.getElementById('chart-yearly').innerHTML=yc;
+  document.getElementById('chart-yearly').innerHTML=yearCurve(sums);
 
   // Monthly trend (horizontal bars - last 12)
   const rc=store.monthly.slice(-12);
@@ -1161,6 +1163,52 @@ function renderProgStrip(){
   const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
   items.push(['本月過了',now.getDate(),dim,now.getDate()+' / '+dim+' 天','']);
   box.innerHTML=items.map(([t,a,b,txt,c])=>`<div class="pg"><div class="pg-bar"><i class="${c}" style="width:${Math.min(100,Math.round(a/b*100))}%"></i></div><div class="pg-lb"><span>${t}</span><b>${txt}</b></div></div>`).join('');
+}
+
+
+// ═══ 年度收支比較：曲線圖 ═══
+let curveSel=null;
+function smoothPath(pts){
+  if(!pts.length)return '';
+  let d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+  for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],mx=(x0+x1)/2;
+    d+=` C${mx.toFixed(1)} ${y0.toFixed(1)} ${mx.toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;}
+  return d;
+}
+function yearCurve(sums){
+  const head=`<h4>年度收支比較</h4>`;
+  if(!sums.length)return head+`<p class="yc-empty">還沒有年度資料</p>`;
+  const box=document.getElementById('chart-yearly');
+  const W=Math.max(280,Math.round((box&&box.clientWidth?box.clientWidth:640)-(innerWidth<=760?28:44)));
+  const H=innerWidth<=760?190:230,pl=8,pr=8,pt=16,pb=28;
+  const series=[['salary','薪資','var(--sky)'],['expense','支出','var(--rd)'],['balance','結餘','var(--gn)']];
+  const vals=sums.flatMap(s=>[s.salary,s.expense,s.balance]);
+  let mx=Math.max(...vals,1),mn=Math.min(0,...vals);
+  const pad=(mx-mn)*.08;mx+=pad;if(mn<0)mn-=pad;
+  const n=sums.length,step=n>1?(W-pl-pr)/(n-1):0;
+  const X=i=>n>1?pl+i*step:W/2,Y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb);
+  if(curveSel==null||curveSel>=n)curveSel=n-1;
+  let g='';
+  // 格線
+  for(let k=0;k<=3;k++){const y=pt+k*(H-pt-pb)/3;g+=`<line x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="yc-grid"/>`;}
+  if(mn<0)g+=`<line x1="0" x2="${W}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" class="yc-zero"/>`;
+  // 選取年份的直線
+  g+=`<line x1="${X(curveSel).toFixed(1)}" x2="${X(curveSel).toFixed(1)}" y1="${pt}" y2="${H-pb}" class="yc-sel"/>`;
+  // 結餘面積（淡）
+  const bp=sums.map((s,i)=>[X(i),Y(s.balance)]);
+  if(n>1)g+=`<path d="${smoothPath(bp)} L${X(n-1).toFixed(1)} ${Y(0).toFixed(1)} L${X(0).toFixed(1)} ${Y(0).toFixed(1)}Z" class="yc-area"/>`;
+  series.forEach(([k,,c])=>{const pts=sums.map((s,i)=>[X(i),Y(s[k])]);
+    g+=`<path d="${smoothPath(pts)}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
+    pts.forEach(([x,y],i)=>{g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===curveSel?5:3.2}" fill="${i===curveSel?c:'var(--sf)'}" stroke="${c}" stroke-width="2"/>`;});});
+  // 年份與點擊區
+  sums.forEach((s,i)=>{const x=X(i);const anchor=n>1&&i===0?'start':n>1&&i===n-1?'end':'middle';
+    g+=`<text x="${x.toFixed(1)}" y="${H-8}" text-anchor="${anchor}" class="yc-yr${i===curveSel?' on':''}">${s.year}</text>`;
+    const w=n>1?step:W;g+=`<rect x="${(x-w/2).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${H}" fill="transparent" style="cursor:pointer" onclick="curveSel=${i};document.getElementById('chart-yearly').innerHTML=yearCurve(window._ycSums)"/>`;});
+  window._ycSums=sums;
+  const s=sums[curveSel];
+  const legend=series.map(([k,l,c])=>`<div class="yc-item"><span class="yc-dot" style="background:${c}"></span><span class="yc-l">${l}</span><b class="${k==='balance'?(s.balance>=0?'pos':'neg'):''}">${F(s[k])}</b></div>`).join('');
+  return head+`<svg class="yc-svg" viewBox="0 0 ${W} ${H}" width="100%" style="height:auto" role="img" aria-label="年度收支曲線圖">${g}</svg>
+    <div class="yc-info"><span class="yc-year">${s.year} 年</span>${legend}</div><p class="yc-hint">點圖上的年份可以看那一年的數字</p>`;
 }
 
 // ═══ MONTHLY (editable) ═══
