@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="開銷統計">
-<meta name="theme-color" content="#121c2b">
+<meta name="theme-color" content="#172133">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.2.0/lxgwwenkaitc-regular.css">
@@ -17,9 +17,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-:root{--bg:#f1f5f2;--sf:#ffffff;--sf2:#eef4f0;--tx:#1f2d27;--tx2:#5a6b63;--tx3:#8e9d96;--ac:#4f8a66;--act:#2f6a4a;--acl:#e5f1ea;--on:#ffffff;--gn:#3f9a68;--gnb:#e6f4ec;--rd:#d0675d;--rdb:#fbebe8;--or:#c8913f;--orb:#f9f0de;--bd:#dfe8e3;--sky:#6aa3c6;--hd:#121c2b;--sh:rgba(38,55,47,.05);--r:14px;--art:'LXGW WenKai TC','Kaiti TC','STKaiti','BiauKai',serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1520;--sf:#172030;--sf2:#1e293a;--tx:#e7ecf2;--tx2:#a9b4c2;--tx3:#738096;--ac:#5f9d78;--act:#9fd3b2;--acl:#1f3a2e;--on:#ffffff;--gn:#8fd3a8;--gnb:#183025;--rd:#f0a097;--rdb:#3a2222;--or:#e8c286;--orb:#342a1a;--bd:#26334a;--sky:#8fc0e0;--hd:#0b111b;--sh:rgba(0,0,0,.3)}}
-:root[data-theme=dark]{--bg:#0f1520;--sf:#172030;--sf2:#1e293a;--tx:#e7ecf2;--tx2:#a9b4c2;--tx3:#738096;--ac:#5f9d78;--act:#9fd3b2;--acl:#1f3a2e;--on:#ffffff;--gn:#8fd3a8;--gnb:#183025;--rd:#f0a097;--rdb:#3a2222;--or:#e8c286;--orb:#342a1a;--bd:#26334a;--sky:#8fc0e0;--hd:#0b111b;--sh:rgba(0,0,0,.3)}
+:root{--bg:#eef2ef;--sf:#ffffff;--sf2:#f2f5f3;--tx:#1d2a24;--tx2:#5b6b64;--tx3:#8f9d96;--ac:#3d7a58;--act:#2f6448;--acl:#e3f0e8;--on:#ffffff;--gn:#3d8a5e;--gnb:#e5f3ea;--rd:#cf5f55;--rdb:#fae8e6;--or:#c98a2e;--orb:#f8eedb;--bd:#dde5e0;--sky:#5d97bd;--hd:#172133;--hd2:#22304a;--h0:#f2f5f3;--h1:#e3f1e8;--h2:#c7e3d1;--h3:#9fcdb0;--h4:#f3d8ad;--h5:#f0bab3;--h3t:#1f4a33;--sh:rgba(38,55,47,.05);--r:14px;--art:'LXGW WenKai TC','Kaiti TC','STKaiti','BiauKai',serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1520;--sf:#172030;--sf2:#1e293a;--tx:#e7ecf2;--tx2:#a9b4c2;--tx3:#738096;--ac:#4f9470;--act:#9fd3b2;--acl:#1f3a2e;--on:#ffffff;--gn:#8fd3a8;--gnb:#183025;--rd:#f0a097;--rdb:#3a2222;--or:#e8c286;--orb:#342a1a;--bd:#26334a;--sky:#8fc0e0;--hd:#1b2740;--hd2:#26344e;--h0:#1c2638;--h1:#1d3529;--h2:#25503a;--h3:#2f6b4c;--h4:#6b5426;--h5:#7a3a35;--h3t:#e7f5ec;--sh:rgba(0,0,0,.3)}}
+:root[data-theme=dark]{--bg:#0f1520;--sf:#172030;--sf2:#1e293a;--tx:#e7ecf2;--tx2:#a9b4c2;--tx3:#738096;--ac:#4f9470;--act:#9fd3b2;--acl:#1f3a2e;--on:#ffffff;--gn:#8fd3a8;--gnb:#183025;--rd:#f0a097;--rdb:#3a2222;--or:#e8c286;--orb:#342a1a;--bd:#26334a;--sky:#8fc0e0;--hd:#1b2740;--hd2:#26344e;--h0:#1c2638;--h1:#1d3529;--h2:#25503a;--h3:#2f6b4c;--h4:#6b5426;--h5:#7a3a35;--h3t:#e7f5ec;--sh:rgba(0,0,0,.3)}
 *,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
 html{scroll-padding-top:env(safe-area-inset-top,0)}
 body{font-family:-apple-system,'PingFang TC','Noto Sans TC','Microsoft JhengHei','Segoe UI',sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
@@ -497,91 +497,6 @@ td.editing-cell{padding:3px 4px}
   .modal input{font-size:16px}
 }
 
-/* ═══ 版面：深藍標題列＋分段切換＋卡片徽章＋右側資訊欄 ═══ */
-.nav{background:var(--hd);border-bottom:none;color:#fff}
-.nav-inner{max-width:1280px;padding:12px 24px;gap:14px;overflow:visible;display:flex;align-items:center}
-.logo{width:40px;height:40px;border-radius:11px;background:#4f8a66;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.brand{align-items:center;gap:12px}
-.brand-t{min-width:0}
-.nav h1,.brand h1{color:#fff;font-size:21px;margin:0;line-height:1.2}
-.brand-sub{display:flex;gap:10px;align-items:center;font-size:12px;color:#9fb0c4;margin-top:2px;white-space:nowrap}
-.brand-sub #sync-status{font-size:12px;font-family:inherit}
-.nav .nav-actions .btn{background:#18243a;border:1px solid #2f3e54;color:#dfe7f1;border-radius:10px;padding:7px 12px;font-weight:600}
-.nav .nav-actions .btn:hover{border-color:#4f8a66;color:#fff}
-.nav .nav-actions .btn.active,.nav .nav-edit.active{background:#4f8a66;border-color:#4f8a66;color:#fff}
-.seg{margin-left:auto;display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:4px;gap:2px;flex-shrink:0}
-.seg-b{display:flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;font-size:14px;font-weight:600;color:#a9b7c9;background:none;border:none;cursor:pointer;white-space:nowrap;font-family:inherit;-webkit-tap-highlight-color:transparent}
-.seg-b:hover{color:#fff}
-.seg-b.active{background:#fff;color:var(--hd)}
-.subnav{background:var(--sf);border-bottom:1px solid var(--bd)}
-.subnav.hide{display:none}
-.subnav-inner{max-width:1280px;margin:0 auto;padding:8px 24px}
-.subnav .tabs{gap:6px}
-.subnav .tab{padding:6px 16px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);font-size:13px;font-weight:600;color:var(--tx2)}
-.subnav .tab.active{background:var(--acl);border-color:var(--ac);color:var(--act)}
-.container{max-width:1280px;padding-left:24px;padding-right:24px}
-.btn-primary{background:linear-gradient(#5a9670,#447a59);color:#fff;box-shadow:0 2px 6px rgba(63,117,86,.25)}
-/* 進度條 */
-.dash-prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin-bottom:18px}
-.pg-bar{height:6px;border-radius:3px;background:var(--bd);overflow:hidden}
-.pg-bar i{display:block;height:100%;border-radius:3px;background:var(--ac)}
-.pg-bar i.o{background:var(--or)}.pg-bar i.r{background:var(--rd)}
-.pg-lb{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:6px;color:var(--tx2);font-weight:600}
-.pg-lb b{color:var(--act)}
-/* 總覽兩欄 */
-.dash-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
-.dash-main,.dash-side{min-width:0}
-.dash-side .cards{grid-template-columns:1fr;gap:14px}
-.dash-side .card{padding:16px 18px}
-.dash-side .card-value{font-size:24px}
-.dash-side .due-box{margin-bottom:14px}
-/* 卡片標題徽章 */
-.dl-title::before,.qe-title::before,.bp-head::before,#chart-yearly h4::before,#chart-monthly h4::before,.due-head::before{content:'';display:inline-block;width:30px;height:30px;border-radius:9px;background:var(--acl) center/16px no-repeat;vertical-align:middle;margin-right:10px;flex-shrink:0}
-.dl-title::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f8a66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E")}
-.qe-title::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f8a66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='15' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
-.bp-head::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f8a66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
-#chart-yearly h4::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f8a66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M22 20H2'/%3E%3C/svg%3E")}
-#chart-monthly h4::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f8a66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M15 7h6v6'/%3E%3C/svg%3E")}
-.due-head::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8913f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0'/%3E%3C/svg%3E");background-color:var(--orb)}
-.dl-title,.qe-title,.due-head{display:inline-flex;align-items:center}
-.bp-head{align-items:center;justify-content:flex-start}
-.bp-head .bp-sum{margin-left:auto}
-#chart-yearly h4,#chart-monthly h4{display:flex;align-items:center}
-.due-head{font-size:16px;color:var(--tx);margin-bottom:10px}
-/* 目前操作：記一筆 */
-#daily-box{border:1.5px solid var(--ac);box-shadow:0 0 0 4px var(--acl)}
-@media (max-width:960px){
-  .seg-b{padding:8px 12px}
-  .seg-b svg{display:none}
-  .dash-grid{grid-template-columns:minmax(0,1fr) 280px}
-}
-@media (max-width:760px){
-  .nav-inner{display:flex;flex-wrap:wrap;padding:10px 14px;gap:10px}
-  .brand{flex:1;min-width:0;gap:10px;flex-wrap:nowrap!important;align-items:center!important}
-  .logo{width:34px;height:34px;border-radius:10px}
-  .nav h1,.brand h1{font-size:18px}
-  .brand-sub{gap:8px;font-size:11px}
-  .brand-sub #sync-status{font-size:11px;overflow:hidden;text-overflow:ellipsis}
-  #today-label{display:none}
-  .nav-actions{gap:5px}
-  .nav .nav-actions .btn{padding:6px 10px;font-size:12px;border-radius:9px}
-  .seg{order:5;width:100%;margin:0}
-  .seg-b{flex:1;justify-content:center;padding:8px 4px;font-size:13px}
-  .subnav-inner{padding:8px 12px}
-  .subnav .tabs{margin:0;padding:0}
-  .container{padding-left:12px;padding-right:12px}
-  .dash-prog{grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:14px}
-  .pg-lb{flex-direction:column;gap:0}
-  .dash-grid,.dash-main,.dash-side{display:contents}
-  #dashboard{display:none;flex-direction:column}
-  #dashboard.active{display:flex}
-  #due-box{order:1}#daily-box{order:2}#dash-cards{order:3}#quick-entry{order:4}#budget-progress{order:5}#chart-yearly{order:6}#chart-monthly{order:7}
-  .dash-side .cards{grid-template-columns:1fr 1fr;gap:10px}
-  .dash-side .card{padding:12px 14px}
-  .dash-side .card-value{font-size:20px}
-  .dl-title::before,.qe-title::before,.bp-head::before,#chart-yearly h4::before,#chart-monthly h4::before,.due-head::before{width:28px;height:28px;margin-right:8px}
-}
-
 /* 年度曲線圖 */
 .yc-svg{display:block;overflow:visible;margin-top:4px}
 .yc-grid{stroke:var(--bd);stroke-width:1}
@@ -597,20 +512,206 @@ td.editing-cell{padding:3px 4px}
 .yc-l{color:var(--tx2)}
 .yc-item b{font-weight:700}
 .yc-hint,.yc-empty{font-size:11px;color:var(--tx3);margin-top:6px}
+
+/* ═══ 重新設計：手帳式本月頁、底部列、左側選單、計算機記帳 ═══ */
+body{background:var(--bg)}
+.nav{background:var(--hd);border:none;box-shadow:none;color:#fff;position:relative;top:auto;z-index:50}
+.nav-top{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-t{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.nav h1,.brand h1{color:#fff;font-size:17px;margin:0;font-weight:700;letter-spacing:.06em}
+#sync-status{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit}
+.nav-actions{display:flex;gap:5px;flex-shrink:0}
+.nav .nav-actions .btn{background:transparent;border:1px solid rgba(255,255,255,.16);color:#d5ddea;border-radius:9px;padding:5px 10px;font-size:12px;font-weight:600}
+.nav .nav-actions .btn.active,.nav .nav-edit.active{background:var(--ac);border-color:var(--ac);color:#fff}
+.subnav{padding:4px 12px 12px}
+.subnav .tabs{display:flex;gap:4px;background:rgba(255,255,255,.07);border-radius:12px;padding:3px;overflow-x:auto;scrollbar-width:none;margin:0}
+.subnav .tab{display:none;flex:1;text-align:center;padding:8px 6px;border-radius:9px;font-size:13px;font-weight:600;color:#a9b7ca;border:none;background:none;white-space:nowrap;cursor:pointer}
+.subnav .tab.in-g{display:block}
+.subnav .tab.active{background:#fff;color:var(--hd);border:none}
+.tab-h{display:none}
+body[data-group=rec] .subnav,body[data-group=set] .subnav{display:none}
+.rail-add{display:none}
+.container{padding:14px 12px calc(110px + env(safe-area-inset-bottom,0))}
+/* 底部列 */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:end;padding:7px 6px calc(8px + env(safe-area-inset-bottom,0));background:color-mix(in srgb,var(--sf) 94%,transparent);border-top:1px solid var(--bd);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--tx3);font-size:11px;font-weight:600;font-family:inherit;padding:2px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tb.active{color:var(--tx)}
+.tb-plus{justify-self:center;width:58px;height:58px;border-radius:18px;border:none;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-26px;box-shadow:0 6px 16px rgba(61,122,88,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tb-plus:active{transform:scale(.95)}
+/* 本月：頁首 */
+.hero{background:var(--hd);color:#fff;margin:-14px -12px 0;padding:4px 18px 66px}
+.hero-top{display:flex;align-items:center;justify-content:space-between}
+.hero-mon{display:flex;align-items:baseline;gap:10px}
+.hm{font-family:var(--art);font-size:38px;font-weight:700;line-height:1;letter-spacing:.02em}
+.hy{font-size:13px;color:#93a3bb}
+.hero-arrows{display:flex;gap:6px;align-items:center}
+.hero-ib{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:none;color:#cfd8e6;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hero-now{border:none;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.hero-body{margin-top:16px}
+.hero-main small,.hero-kv small{display:block;font-size:13px;color:#a9b7ca}
+.hero-big{font-family:var(--art);font-size:46px;font-weight:700;line-height:1.1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.hero-big span{font-size:20px;color:#a9b7ca;margin-right:4px}
+.hero-big.neg{color:#f3a49a}
+.hero-meta{display:flex;gap:16px;margin-top:6px;font-size:13px;color:#c9d3e1}
+.hero-meta b{color:#fff;font-weight:700}
+.hero-kv{display:none}
+.hero-kv b{font-family:var(--art);font-size:24px;font-weight:700}
+.hero-kv b.neg{color:#f3a49a}
+.hero-tip{margin-top:12px;font-size:12px;color:#a9b7ca}
+.ruler{margin-top:16px}
+.rl-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);position:relative}
+.rl-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#7cc49b}
+.ruler.fast .rl-bar i{background:#e8bd72}.ruler.over .rl-bar i{background:#ef8f84}
+.rl-bar em{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;background:#fff;border-radius:1px}
+.rl-lb{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#93a3bb;margin-top:6px}
+/* 本月：月曆 */
+.two{display:contents}
+.cal-box{margin:-50px 0 14px!important;position:relative;border-radius:22px!important;padding:16px 14px 14px!important;box-shadow:0 6px 20px rgba(23,33,51,.08)!important;border:none!important}
+.cal-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.cal-t,.dy-title,.fx-t{font-family:var(--art);font-size:17px;font-weight:700;letter-spacing:.04em}
+.cal-s{font-size:12px;color:var(--tx3)}
+.cal-wk{display:grid;grid-template-columns:repeat(7,1fr);font-size:11px;color:var(--tx3);text-align:center;margin-bottom:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cd{aspect-ratio:1/1.08;border-radius:10px;border:none;padding:4px 0 0;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--h0);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+.cd .cn{font-size:12px;color:var(--tx2);font-weight:600}
+.cd .ca{font-size:10px;color:var(--tx2);font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden}
+.cd.l1,.cal-lg .l1{background:var(--h1)}.cd.l2,.cal-lg .l2{background:var(--h2)}.cd.l3,.cal-lg .l3{background:var(--h3)}.cd.l4,.cal-lg .l4{background:var(--h4)}.cd.l5,.cal-lg .l5{background:var(--h5)}
+.cd.l3 .cn,.cd.l3 .ca{color:var(--h3t)}
+.cd.fu{background:none;box-shadow:inset 0 0 0 1px var(--bd)}.cd.fu .cn{color:var(--tx3);font-weight:400}
+.cd.em{background:none;cursor:default}
+.cd.today{background:var(--hd)}.cd.today .cn,.cd.today .ca{color:#fff}
+.cd.sel{box-shadow:0 0 0 2px var(--ac)}
+.cal-lg{display:flex;align-items:center;gap:5px;justify-content:flex-end;margin-top:10px;font-size:11px;color:var(--tx3)}
+.cal-lg i{width:14px;height:10px;border-radius:3px;display:block}
+/* 本月：那一天 */
+.dy-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dy-total{margin-left:auto;font-family:var(--art);font-size:19px;font-weight:700}
+.dy-list .dl-item{border-radius:0;border:none;border-top:1px solid var(--bd);background:none;padding:11px 2px}
+.dy-list .dl-item:first-child{border-top:none}
+.dy-empty{font-size:13px;color:var(--tx3);padding:8px 0}
+.dy-add{width:100%;margin-top:10px;justify-content:center;padding:10px;border-radius:12px!important;font-weight:700}
+#daily-box{border:none;box-shadow:none}
+/* 本月：固定支出 */
+.fx-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fx-c{font-size:12px;font-weight:700;color:var(--or);margin-left:auto}.fx-c.pos{color:var(--gn)}
+.fx-list{display:flex;gap:8px;flex-wrap:wrap}
+.fx-chip{display:flex;align-items:center;gap:7px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:7px 13px 7px 9px;font-size:13px;font-family:inherit;cursor:pointer}
+.fx-ck{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--tx3);flex-shrink:0;position:relative}
+.fx-chip.ok{background:var(--acl);border-color:transparent;color:var(--act);font-weight:600}
+.fx-chip.ok .fx-ck{background:var(--ac);border-color:var(--ac)}
+.fx-chip.ok .fx-ck::after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.due-box{background:var(--rdb)!important;border:none!important}
+.due-head{font-family:var(--art);font-size:16px;font-weight:700;color:var(--tx)}
+#dashboard .chart-box,#dashboard .card{border:none;box-shadow:none}
+#dashboard .chart-box{border-radius:18px}
+/* 手機上的排列順序 */
+.dash-grid,.dash-main,.dash-side{display:contents}
+#dashboard{flex-direction:column}
+#dashboard.active{display:flex}
+#hero{order:1}#cal-box{order:2}#due-box{order:3}#daily-box{order:4}#fixed-box{order:5}#dash-cards{order:6}#quick-entry{order:7}#budget-progress{order:8}
+#dash-cards{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+#dash-cards>.card:first-child,#dash-cards>.sv-card{grid-column:1/-1}
+/* 記一筆面板 */
+.sheet-bg{position:fixed;inset:0;z-index:300;background:rgba(15,22,35,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.show{display:flex}
+body.sheet-on{overflow:hidden}
+.sheet{width:100%;max-width:520px;background:var(--sf);border-radius:24px 24px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0));max-height:96vh;overflow-y:auto;animation:shUp .22s ease-out}
+@keyframes shUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sh-grab{width:40px;height:5px;border-radius:3px;background:var(--bd);margin:0 auto 10px}
+.sh-h{display:flex;align-items:center;gap:8px}
+.sh-t{font-family:var(--art);font-size:19px;font-weight:700;letter-spacing:.04em;margin-right:auto}
+.sh-date{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--tx2);border:1px solid var(--bd);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.sh-date input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.sh-x{width:34px;height:34px;border-radius:10px;border:none;background:var(--sf2);color:var(--tx2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sh-expr{text-align:center;font-size:15px;color:var(--tx3);margin-top:8px;letter-spacing:.06em;font-variant-numeric:tabular-nums;min-height:22px}
+.sh-amt{font-family:var(--art);font-size:48px;font-weight:700;text-align:center;line-height:1.15;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.sh-amt span{font-size:22px;color:var(--tx3);margin-right:6px}
+.sh-amt.neg{font-size:26px;color:var(--rd)}
+.sh-hint{text-align:center;font-size:12px;color:var(--tx3);margin-bottom:10px}
+.sh-fav{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.sh-fav span{font-size:12px;color:var(--tx3);font-weight:700;flex-shrink:0}
+.sh-fav button{flex-shrink:0;border:1px dashed var(--bd);background:none;color:var(--tx2);border-radius:999px;padding:5px 11px;font-size:12px;font-family:inherit;cursor:pointer}
+.sh-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--tx2);padding:7px 0;border-radius:14px;border:none;background:none;font-family:inherit;cursor:pointer;min-width:0}
+.sc.on{background:var(--acl);color:var(--act);font-weight:700}
+.sc-ic{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.ic0{background:#fdf0dc;color:#b7792a}.ic1{background:#e2eef6;color:#3f7aa3}.ic2{background:#ece8f5;color:#6a5a9c}.ic3{background:#fbe6ec;color:#b0506c}.ic4{background:#eef1f0;color:#5b6b64}
+:root[data-theme=dark] .sc-ic{filter:saturate(.8) brightness(.9)}
+.sh-subs{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}
+.ss{padding:6px 13px;border-radius:999px;border:1px solid var(--bd);background:none;font-size:13px;color:var(--tx2);font-family:inherit;cursor:pointer}
+.ss.on{background:var(--hd);border-color:var(--hd);color:#fff}
+.ss-note{border-style:dashed}.ss-note.on2{border-style:solid;border-color:var(--ac);color:var(--act)}
+.ss-m{border-style:dashed;color:var(--tx3)}
+.sh-note{width:100%;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--sf);color:var(--tx);margin-bottom:10px;font-family:inherit}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.k{height:50px;border-radius:14px;border:none;background:var(--sf2);color:var(--tx);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;font-family:inherit;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.k:active{filter:brightness(.94)}
+.k.fn{font-size:14px;color:var(--tx2)}
+.k.op{background:var(--acl);color:var(--act);font-size:24px;font-weight:500}
+.k.ok{grid-row:span 2;height:auto;background:var(--ac);color:#fff;font-size:17px;letter-spacing:.14em;font-weight:700}
+.toast{pointer-events:none;z-index:400}
+@media (max-width:899px){.toast{bottom:calc(96px + env(safe-area-inset-bottom,0))!important}}
+/* 報表等其他頁 */
+.section-title{font-family:var(--art);font-size:20px}
+@media (max-width:899px){
+  .nav-top .nav-actions .nav-edit{display:none}
+  body[data-group=rep] .nav-top .nav-edit,body[data-group=ast] .nav-top .nav-edit,body[data-group=set] .nav-top .nav-edit{display:inline-flex}
+}
+@media (max-width:360px){.hm{font-size:32px}.hero-big{font-size:40px}.cd .ca{font-size:9px}}
+/* ── 電腦版：左側選單 ── */
+@media (min-width:900px){
+  .tabbar{display:none}
+  .nav{position:fixed;left:0;top:0;bottom:0;width:224px;padding:18px 14px;display:flex;flex-direction:column;overflow-y:auto}
+  .nav::before{display:none}
+  .nav-top{flex-direction:column;align-items:stretch;padding:0 4px;gap:12px}
+  .logo{width:36px;height:36px;border-radius:11px}
+  .nav h1,.brand h1{font-size:19px}
+  .nav-actions{gap:6px}
+  .nav .nav-actions .btn{flex:1;justify-content:center;padding:6px 0}
+  .subnav{display:block!important;padding:16px 0 0}
+  .subnav .tabs{flex-direction:column;background:none;padding:0;gap:2px;overflow:visible}
+  .subnav .tab{display:block;text-align:left;padding:9px 12px;border-radius:10px;font-size:14px;color:#c9d3e1}
+  .subnav .tab:hover{background:rgba(255,255,255,.06);color:#fff}
+  .subnav .tab.active{background:var(--hd2);color:#fff}
+  .tab-h{display:block;font-size:12px;color:#7d8ca3;padding:14px 12px 4px}
+  .rail-add{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;background:var(--ac);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:700;font-size:15px;letter-spacing:.08em;font-family:inherit;cursor:pointer}
+  .container{margin-left:224px;max-width:none;padding:26px 28px 40px}
+  #dashboard.active{display:block}
+  .dash-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+  .dash-main,.dash-side{display:block;min-width:0}
+  .two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+  .hero{margin:0;border-radius:22px;padding:20px 26px 22px}
+  .hero-body{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px;align-items:end}
+  .hero-kv{display:block}
+  .cal-box{margin:0!important;box-shadow:none!important}
+  .cal{gap:6px}.cd{aspect-ratio:1/.8;border-radius:12px;padding-top:6px}.cd .cn{font-size:13px}.cd .ca{font-size:11px}
+  #daily-box{margin:0}
+  .dash-side .chart-box{margin-bottom:14px}
+  #dash-cards{grid-template-columns:1fr;gap:14px}
+  #dash-cards>.card:nth-child(1),#dash-cards>.card:nth-child(4){display:none}
+  #quick-entry{margin-top:18px}
+  .sheet-bg{align-items:center}
+  .sheet{border-radius:24px;max-width:440px;padding:14px 20px 20px}
+  .sh-grab{display:none}
+}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-<div class="brand"><span class="logo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div class="brand-t"><h1>開銷統計</h1><div class="brand-sub"><span id="today-label"></span><span id="sync-status"></span></div></div></div>
-<div class="nav-actions"><button class="btn btn-outline nav-reload" onclick="reloadPage()">重整</button><button class="btn btn-outline nav-theme" onclick="toggleTheme()">深色</button><button class="btn btn-outline btn-edit nav-edit" onclick="toggleEdit()">編輯</button></div>
-<div class="seg" id="seg"><button type="button" class="seg-b active" data-group="rec"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>記帳</span></button><button type="button" class="seg-b" data-group="rep"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>收支報表</span></button><button type="button" class="seg-b" data-group="ast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg><span>資產</span></button><button type="button" class="seg-b" data-group="set"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>設定</span></button></div>
-</div>
-<div class="subnav" id="subnav"><div class="subnav-inner"><div class="tabs"><div class="tab active" data-page="dashboard" data-group="rec">總覽</div><div class="tab" data-page="daily" data-group="rep">每日明細</div><div class="tab" data-page="monthly" data-group="rep">每月收支</div><div class="tab" data-page="yearly" data-group="rep">年度統計</div><div class="tab" data-page="salary" data-group="ast">薪資結構</div><div class="tab" data-page="securities" data-group="ast">國泰證券</div><div class="tab" data-page="dividends" data-group="ast">配息紀錄</div><div class="tab" data-page="loans" data-group="ast">貸款進度</div><div class="tab" data-page="budget" data-group="set">預算設定</div></div></div></nav>
+<nav class="nav" id="nav">
+<div class="nav-top"><div class="brand"><span class="logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div class="brand-t"><h1>開銷統計</h1><span id="sync-status"></span></div></div>
+<div class="nav-actions"><button class="btn btn-outline nav-reload" onclick="reloadPage()">重整</button><button class="btn btn-outline nav-theme" onclick="toggleTheme()">深色</button><button class="btn btn-outline btn-edit nav-edit" onclick="toggleEdit()">編輯</button></div></div>
+<div class="subnav" id="subnav"><div class="tabs"><div class="tab active" data-page="dashboard" data-group="rec">本月</div><div class="tab-h" data-group="rep">報表</div><div class="tab" data-page="daily" data-group="rep">每日明細</div><div class="tab" data-page="monthly" data-group="rep">每月收支</div><div class="tab" data-page="yearly" data-group="rep">年度統計</div><div class="tab" data-page="salary" data-group="rep">薪資結構</div><div class="tab-h" data-group="ast">資產</div><div class="tab" data-page="securities" data-group="ast">國泰證券</div><div class="tab" data-page="dividends" data-group="ast">配息紀錄</div><div class="tab" data-page="loans" data-group="ast">貸款進度</div><div class="tab-h" data-group="set">設定</div><div class="tab" data-page="budget" data-group="set">預算設定</div></div></div>
+<button type="button" class="rail-add" onclick="openSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>記一筆</button>
+</nav>
+<div class="tabbar" id="tabbar"><button type="button" class="tb active" data-group="rec"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>本月</span></button><button type="button" class="tb" data-group="rep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>報表</span></button><button type="button" class="tb-plus" onclick="openSheet()" aria-label="記一筆"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="tb" data-group="ast"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v10h14V10M9 20v-6h6v6"/></svg><span>資產</span></button><button type="button" class="tb" data-group="set"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>設定</span></button></div>
 <div class="container">
-<div class="page active" id="dashboard"><div class="dash-prog" id="dash-prog"></div><div class="dash-grid"><div class="dash-main"><div class="chart-box dl-box" id="daily-box"></div><div class="chart-box" id="quick-entry" style="display:none"></div><div class="chart-box" id="budget-progress"></div><div class="chart-box" id="chart-yearly"></div><div class="chart-box" id="chart-monthly"></div></div><div class="dash-side"><div class="chart-box due-box" id="due-box" style="display:none"></div><div class="cards" id="dash-cards"></div></div></div></div>
+<div class="page active" id="dashboard"><div class="dash-grid"><div class="dash-main"><div class="hero" id="hero"></div><div class="two"><div class="chart-box cal-box" id="cal-box"></div><div class="chart-box dl-box" id="daily-box"></div></div><div class="chart-box" id="quick-entry" style="display:none"></div><div class="chart-box" id="budget-progress"></div></div><div class="dash-side"><div class="chart-box due-box" id="due-box" style="display:none"></div><div class="chart-box fixed-box" id="fixed-box"></div><div class="cards" id="dash-cards"></div></div></div></div>
 <div class="page" id="daily"><div class="section-title">每日明細</div><div id="daily-detail"></div></div>
 <div class="page" id="monthly"><div class="section-title">每月收支明細<span class="tap-hint">點數字即可修改，改完自動儲存</span></div><div class="toolbar"><div class="year-filter" id="month-years"></div><button class="btn btn-primary edit-only" onclick="addMonth()">＋ 新增月份</button><button class="btn btn-primary" id="btn-save-monthly" style="display:none" onclick="saveData()">儲存變更</button></div><div class="tbl-wrap"><table id="tbl-monthly"></table></div></div>
-<div class="page" id="yearly"><div class="section-title">年度收支總覽</div><div class="tbl-wrap"><table id="tbl-yearly"></table></div></div>
+<div class="page" id="yearly"><div class="section-title">年度收支總覽</div><div class="chart-box" id="chart-yearly"></div><div class="chart-box" id="chart-monthly"></div><div class="tbl-wrap"><table id="tbl-yearly"></table></div></div>
 <div class="page" id="salary"><div class="section-title">年度薪資結構</div><div class="toolbar"><button class="btn btn-primary" id="btn-save-sal" style="display:none" onclick="saveData()">儲存變更</button></div><div id="salary-struct"></div><div style="margin-top:24px"><h3 style="font-size:16px;font-weight:700;margin-bottom:16px">年度薪資統計</h3></div><div class="salary-cards" id="salary-cards"></div></div>
 <div class="page" id="securities"><div class="section-title">國泰證券 投資損益</div><div class="toolbar"><button class="btn btn-outline btn-edit" onclick="toggleEdit()">編輯</button><button class="btn btn-primary edit-only" onclick="addSecYear('next')">＋ 新增下一年</button><button class="btn btn-outline edit-only" onclick="addSecYear('prev')">＋ 新增前一年</button><button class="btn btn-primary" id="btn-save-sec" style="display:none" onclick="saveData()">儲存變更</button><span id="sec-hint" style="font-size:12px;color:var(--tx3)"></span></div><div class="chart-box" id="chart-sec"></div><div class="tbl-wrap"><table id="tbl-sec"></table></div></div>
 <div class="page" id="dividends"><div class="section-title">配息紀錄</div><div class="toolbar"><button class="btn btn-primary edit-only" onclick="addDividend()">＋ 新增配息</button><button class="btn btn-primary" id="btn-save-div" style="display:none" onclick="saveData()">儲存變更</button></div><div class="cards" id="div-summary"></div><div class="tbl-wrap"><table id="tbl-div"></table></div></div>
@@ -620,6 +721,7 @@ td.editing-cell{padding:3px 4px}
 <div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
 <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
 <div class="toast" id="toast"></div>
+<div class="sheet-bg" id="sheet-bg" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet" role="dialog" aria-label="記一筆"></div></div>
 <div class="lock" id="lock"><form class="lock-box" onsubmit="event.preventDefault();submitKey()">
   <img src="apple-touch-icon.png" alt="" onerror="this.style.display='none'">
   <h2>開銷統計</h2>
@@ -633,7 +735,7 @@ td.editing-cell{padding:3px 4px}
 const THEME_KEY='finance_theme';
 function systemDark(){return matchMedia('(prefers-color-scheme: dark)').matches;}
 function effectiveDark(){const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':systemDark();}
-function updateThemeBtn(){const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',effectiveDark()?'#0b111b':'#121c2b');document.querySelectorAll('.nav-theme').forEach(b=>b.textContent=effectiveDark()?'淺色':'深色');}
+function updateThemeBtn(){const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',effectiveDark()?'#1b2740':'#172133');document.querySelectorAll('.nav-theme').forEach(b=>b.textContent=effectiveDark()?'淺色':'深色');}
 function applyTheme(){
   let t=null;try{t=localStorage.getItem(THEME_KEY);}catch(e){}
   if(!t&&matchMedia('(max-width:640px)').matches)t='dark';   // 手機預設深色
@@ -989,10 +1091,9 @@ function updateField(key,idx,field,val){
 // ═══ TABS ═══
 const groupLast={rec:'dashboard',rep:'daily',ast:'securities',set:'budget'};
 function showGroup(g){
-  document.querySelectorAll('.seg-b').forEach(b=>b.classList.toggle('active',b.dataset.group===g));
-  const tabs=[...document.querySelectorAll('.tab')];
-  tabs.forEach(t=>t.style.display=t.dataset.group===g?'':'none');
-  document.getElementById('subnav').classList.toggle('hide',tabs.filter(t=>t.dataset.group===g).length<2);
+  document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('active',b.dataset.group===g));
+  document.querySelectorAll('.tab,.tab-h').forEach(t=>t.classList.toggle('in-g',t.dataset.group===g));
+  document.body.dataset.group=g;
 }
 function showPage(id){
   const t=document.querySelector('.tab[data-page="'+id+'"]');if(!t)return;
@@ -1000,9 +1101,10 @@ function showPage(id){
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
   t.classList.add('active');document.getElementById(id).classList.add('active');
   groupLast[t.dataset.group]=id;showGroup(t.dataset.group);
+  if(id==='yearly'&&window._ycSums){try{document.getElementById('chart-yearly').innerHTML=yearCurve(window._ycSums);}catch(e){}}
 }
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPage(t.dataset.page)));
-document.querySelectorAll('.seg-b').forEach(b=>b.addEventListener('click',()=>{showPage(groupLast[b.dataset.group]);window.scrollTo(0,0);}));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{showPage(t.dataset.page);window.scrollTo(0,0);}));
+document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',()=>{showPage(groupLast[b.dataset.group]);window.scrollTo(0,0);}));
 showGroup('rec');
 
 // ═══ RENDER ALL ═══
@@ -1140,7 +1242,7 @@ function renderDashboard(){
     <div class="qe-foot"><span class="qe-sum">本月收支 <b>${FS(net(curM))}</b></span><span class="qe-auto">填完一格就會自動儲存</span></div>`;
   qe.innerHTML=qh;
   renderBudgetProgress();
-  try{renderProgStrip();}catch(e){console.error(e);}
+  try{renderHero();renderCal();renderFixed();}catch(e){console.error(e);}
   try{renderDaily();renderDailyDetail();}catch(e){console.error(e);}
   try{renderDueAlerts();}catch(e){console.error(e);}
 }
@@ -1179,7 +1281,7 @@ function yearCurve(sums){
   const head=`<h4>年度收支比較</h4>`;
   if(!sums.length)return head+`<p class="yc-empty">還沒有年度資料</p>`;
   const box=document.getElementById('chart-yearly');
-  const W=Math.max(280,Math.round((box&&box.clientWidth?box.clientWidth:640)-(innerWidth<=760?28:44)));
+  const W=Math.max(280,Math.round((box&&box.clientWidth?box.clientWidth:Math.min(innerWidth-(innerWidth>=900?276:24),1100))-(innerWidth<=760?28:44)));
   const H=innerWidth<=760?190:230,pl=8,pr=8,pt=16,pb=28;
   const series=[['salary','薪資','var(--sky)'],['expense','支出','var(--rd)'],['balance','結餘','var(--gn)']];
   const vals=sums.flatMap(s=>[s.salary,s.expense,s.balance]);
@@ -1886,48 +1988,173 @@ function dailyEntryRow(e){
 function renderDaily(){
   const box=document.getElementById('daily-box');if(!box)return;
   if(!dailyDate)dailyDate=todayISO();
+  const now=todayISO(),isToday=dailyDate===now,ym=isoToYM(dailyDate);
+  const m=store.monthly.find(x=>x.date===ym);
+  const dayEntries=(m&&m.daily||[]).filter(e=>e.d===dailyDate);
+  const dayTotal=dayEntries.reduce((a,e)=>a+(Number(e.amt)||0),0);
+  box.innerHTML=`
+    <div class="dy-head"><span class="dy-title">${isToday?'今天 ':''}${isToday?dailyDate.slice(5).replace('-','/').replace(/^0/,''):dayLabel(dailyDate)}</span>
+      ${isToday?'':`<button type="button" class="qm-today" onclick="dailyDate=todayISO();renderDashboard()">回到今天</button>`}
+      <span class="dy-total">${F(dayTotal)}</span></div>
+    ${favHtml()}
+    ${dayEntries.length?`<div class="dy-list">${dayEntries.map(dailyEntryRow).join('')}</div>`:`<p class="dy-empty">${isToday?'今天還沒有記帳':'這天沒有記帳'}</p>`}
+    <button type="button" class="btn btn-outline dy-add" onclick="openSheet()">${isToday?'記一筆':'補記這一天'}</button>`;
+  if(sheetOpen)renderSheet();
+}
+const CN_M=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+function viewYM(){return isoToYM(dailyDate||todayISO());}
+function shiftViewMonth(n){
+  const ym=ymAdd(viewYM(),n),cur=todayYM();
+  dailyDate=ym===cur?todayISO():ym.replace('/','-')+'-01';
+  renderDashboard();
+}
+function lifeBudget(){return Number((store.budget.items.find(b=>b.name==='生活支出')||{}).amt)||0;}
+function renderHero(){
+  const box=document.getElementById('hero');if(!box)return;
+  if(!dailyDate)dailyDate=todayISO();
+  const ym=viewYM(),cur=todayYM(),[y,mo]=ym.split('/').map(Number);
+  const m=store.monthly.find(x=>x.date===ym)||newMonth(ym);
+  const spent=Number(m.living)||0,budget=lifeBudget(),left=budget-spent;
+  const dim=new Date(y,mo,0).getDate(),td=new Date().getDate();
+  const daysLeft=ym===cur?dim-td+1:(ym>cur?dim:0);
+  const per=daysLeft>0&&left>0?Math.floor(left/daysLeft):0;
+  const bs=balanceSheet(),ln=net(m);
+  let big,label;
+  if(!budget){label=`${mo}月生活費已花`;big=F(spent);}
+  else if(left>=0){label=ym===cur?'這個月生活費還能花':`${mo}月生活費${ym<cur?'最後剩下':'可以花'}`;big=F(left);}
+  else{label=`${mo}月生活費超支`;big=F(-left);}
+  const r=budget?Math.min(100,spent/budget*100):0,pace=ym===cur?td/dim*100:null;
+  const cls=budget&&spent>budget?'over':pace!=null&&r>pace?'fast':'';
+  box.innerHTML=`<div class="hero-top"><div class="hero-mon"><span class="hm">${CN_M[mo-1]}月</span><span class="hy">${y}</span></div>
+      <div class="hero-arrows">${ym!==cur?`<button type="button" class="hero-now" onclick="dailyDate=todayISO();renderDashboard()">本月</button>`:''}<button type="button" class="hero-ib" onclick="shiftViewMonth(-1)" aria-label="上個月"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="hero-ib" onclick="shiftViewMonth(1)" aria-label="下個月"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="hero-body"><div class="hero-main"><small>${label}</small><div class="hero-big ${budget&&left<0?'neg':''}"><span>$</span>${big}</div>
+      <div class="hero-meta">${daysLeft>0?`<span>剩 <b>${daysLeft}</b> 天</span>`:'<span>這個月已結束</span>'}${per?`<span>每天可花 <b>${F(per)}</b></span>`:''}</div></div>
+      <div class="hero-kv"><small>本月收支</small><b class="${ln<0?'neg':''}">${FS(ln)}</b></div>
+      <div class="hero-kv"><small>淨資產</small><b>${F(bs.tA-bs.tL)}</b></div></div>
+    ${budget?`<div class="ruler ${cls}"><div class="rl-bar"><i style="width:${r}%"></i>${pace!=null?`<em style="left:${pace}%"></em>`:''}</div>
+      <div class="rl-lb"><span>已花 ${F(spent)}</span>${pace!=null?`<span class="rl-mid">白線＝照日子該花到這裡</span>`:''}<span>預算 ${F(budget)}</span></div></div>`
+      :`<p class="hero-tip">到「設定」填生活支出預算，就會算出每天可以花多少</p>`}`;
+}
+function renderCal(){
+  const box=document.getElementById('cal-box');if(!box)return;
+  const ym=viewYM(),[y,mo]=ym.split('/').map(Number),now=todayISO();
+  const m=store.monthly.find(x=>x.date===ym);
+  const dim=new Date(y,mo,0).getDate(),first=new Date(y,mo-1,1).getDay();
+  const byDay={};(m&&m.daily||[]).forEach(e=>{byDay[e.d]=(byDay[e.d]||0)+(Number(e.amt)||0);});
+  const vals=Object.values(byDay).filter(v=>v>0);
+  const unit=lifeBudget()?lifeBudget()/dim:(vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:1);
+  const lv=v=>!v?'l0':v<unit*.5?'l1':v<unit*1.0?'l2':v<unit*1.5?'l3':v<unit*2.5?'l4':'l5';
+  let h='';for(let i=0;i<first;i++)h+='<span class="cd em"></span>';
+  for(let d=1;d<=dim;d++){const iso=y+'-'+p2(mo)+'-'+p2(d),v=byDay[iso]||0,fut=iso>now;
+    const c=['cd',fut?'fu':lv(v),iso===now?'today':'',iso===dailyDate?'sel':''].join(' ');
+    h+=`<button type="button" class="${c}" onclick="pickCalDay('${iso}')"><span class="cn">${d}</span>${fut?'':`<span class="ca">${v?F(v):'–'}</span>`}</button>`;}
+  const tot=vals.reduce((a,v)=>a+v,0);
+  box.innerHTML=`<div class="cal-h"><span class="cal-t">每天花多少</span><span class="cal-s">${hasDaily(m)?`記了 ${vals.length} 天，共 ${F(tot)}`:'點一天看明細或補記'}</span></div>
+    <div class="cal-wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+    <div class="cal">${h}</div>
+    <div class="cal-lg"><span>少</span><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i><span>多</span></div>`;
+}
+function pickCalDay(iso){
+  dailyDate=iso;renderCal();renderDaily();
+  if(innerWidth<900){const b=document.getElementById('daily-box');if(b)b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function renderFixed(){
+  const box=document.getElementById('fixed-box');if(!box)return;
+  const rec=getRecurring(),ym=viewYM();
+  if(!rec.length){box.innerHTML=`<div class="fx-h"><span class="fx-t">固定支出</span><button type="button" class="btn btn-outline rc-set" onclick="openRecurringSettings()">設定</button></div><p class="dy-empty">設定房貸、車貸等每月固定支出，這裡就能一鍵勾選已繳</p>`;return;}
+  const exists=store.monthly.some(x=>x.date===ym);const m=store.monthly.find(x=>x.date===ym)||newMonth(ym);
+  let done=0;const chips=rec.map(r=>{const p=paidState(m,r.key,exists);if(p)done++;const amt=Number(m[r.key])>0?Number(m[r.key]):r.amount;
+    return `<button type="button" class="fx-chip${p?' ok':''}" onclick="toggleFixed('${ym}','${r.key}')"><i class="fx-ck"></i>${escHtml(r.name)} ${F(amt)}</button>`;}).join('');
+  box.innerHTML=`<div class="fx-h"><span class="fx-t">${+ym.slice(5)}月固定支出</span><span class="fx-c ${done===rec.length?'pos':''}">已繳 ${done} / ${rec.length}</span><button type="button" class="btn btn-outline rc-set" onclick="openRecurringSettings()">設定</button></div><div class="fx-list">${chips}</div>`;
+}
+function toggleFixed(ym,key){quickMonth=ym;togglePaid(key);}
+
+// ═══ 記一筆面板（計算機）═══
+let sheetOpen=false,calc='',sheetNote=false;
+const CAT_IC={'餐飲':'<path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h4v10"/>','交通':'<rect x="4" y="4" width="16" height="12" rx="3"/><path d="M4 11h16M8 16v4M16 16v4"/>','日用':'<path d="M6 6h15l-2 9H8zM6 6L5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>','娛樂':'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 3l4 3 4-3"/>','其他':'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
+const CAT_DEF='<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.2"/>';
+function calcEval(str){
+  const t=(str||'').match(/\d*\.?\d+|[+−×÷]/g);if(!t)return 0;
+  while(t.length&&/[+−×÷]/.test(t[t.length-1]))t.pop();
+  if(!t.length)return 0;
+  const a=[Number(t[0])];const ops=[];
+  for(let i=1;i<t.length;i+=2){const op=t[i],v=Number(t[i+1]);
+    if(op==='×')a[a.length-1]*=v;else if(op==='÷')a[a.length-1]=v?a[a.length-1]/v:NaN;else{ops.push(op);a.push(v);}}
+  let r=a[0];ops.forEach((op,i)=>{r=op==='+'?r+a[i+1]:r-a[i+1];});
+  return isFinite(r)?Math.round(r*100)/100:NaN;
+}
+function calcKey(k){
+  const last=calc.slice(-1),isOp=c=>'+−×÷'.includes(c);
+  if(k==='C')calc='';
+  else if(k==='DEL')calc=calc.slice(0,-1);
+  else if(k==='='){const v=calcEval(calc);calc=isFinite(v)&&v?String(v):'';}
+  else if(isOp(k)){if(!calc)return;calc=isOp(last)?calc.slice(0,-1)+k:calc+k;}
+  else if(k==='.'){const seg=calc.split(/[+−×÷]/).pop();if(seg.includes('.'))return;calc+=seg?'.':'0.';}
+  else{if(calc.length>=24)return;const seg=calc.split(/[+−×÷]/).pop();if(seg==='0'&&k!=='.')calc=calc.slice(0,-1);calc+=k;}
+  renderSheet();
+}
+function openSheet(){
+  if(!dailyDate)dailyDate=todayISO();
+  sheetOpen=true;calc=dailyDraft.amt?String(dailyDraft.amt):'';
+  document.getElementById('sheet-bg').classList.add('show');document.body.classList.add('sheet-on');
+  renderSheet();
+}
+function closeSheet(){sheetOpen=false;document.getElementById('sheet-bg').classList.remove('show');document.body.classList.remove('sheet-on');}
+function sheetFav(i){const f=favorites()[i];if(!f)return;dailyCat=f.cat;dailySub=f.sub;calc=String(f.amt);if(f.note){dailyDraft.note=f.note;}renderSheet();}
+function sheetPickDay(v){if(/^\d{4}-\d{2}-\d{2}$/.test(v||'')){dailyDate=v;renderDashboard();renderSheet();}}
+function sheetSave(){
+  const amt=calcEval(calc);
+  if(!(amt>0)){showToast(isNaN(amt)?'算式有誤，請檢查':'請輸入金額');return;}
+  dailyDraft.amt=String(amt);
+  const label=(dailySub||dailyCat)+' '+F(amt);
+  addDaily();
+  const m=store.monthly.find(x=>x.date===isoToYM(dailyDate));const e=m&&m.daily&&m.daily[m.daily.length-1];
+  if(e){lastQuick={id:e.id,text:label};clearTimeout(quickAdd._t);quickAdd._t=setTimeout(()=>{lastQuick=null;try{renderDaily();}catch(x){}},10000);}
+  calc='';sheetNote=false;closeSheet();
+  try{renderDashboard();}catch(x){}
+  showToast('已記一筆：'+label);
+}
+function renderSheet(){
+  const el=document.getElementById('sheet');if(!el||!sheetOpen)return;
   const cats=dailyCats();
   if(!cats.find(c=>c.name===dailyCat))dailyCat=(cats[0]||{}).name||'其他';
   const cat=cats.find(c=>c.name===dailyCat)||{subs:[]};const subs=cat.subs||[];
   if(dailySub&&!subs.includes(dailySub))dailySub='';
-  const now=todayISO(),isToday=dailyDate===now,ym=isoToYM(dailyDate),curYM=isoToYM(now);
-  const m=store.monthly.find(x=>x.date===ym);
-  const spent=m?(Number(m.living)||0):0;
-  const budget=Number((store.budget.items.find(b=>b.name==='生活支出')||{}).amt)||0;
-  const dim=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate();
-  const daysLeft=ym===curYM?dim-new Date().getDate()+1:(ym>curYM?dim:0);
-  const left=budget-spent,mLabel=(+ym.slice(5,7))+'月';
-  let bud;
-  if(budget>0){
-    const r=Math.min(1,spent/budget),cls=spent>budget?'over':r>=.8?'warn':'ok';
-    const main=left>=0?`${ym===curYM?'本月':mLabel}生活費還剩 <b class="dl-left">${F(left)}</b>${daysLeft>0?`<span class="dl-per">平均每天可花 <b>${F(Math.floor(left/daysLeft))}</b></span>`:''}`
-                      :`${ym===curYM?'本月':mLabel}生活費<b class="dl-left neg">超支 ${F(-left)}</b>`;
-    bud=`<div class="dl-bud"><div class="dl-main">${main}</div><div class="bp-track"><div class="bp-fill ${cls}" style="width:${Math.round(r*100)}%"></div></div>
-      <div class="dl-sub"><span>已花 ${F(spent)} / 預算 ${F(budget)}</span><span>${daysLeft>0?`剩 ${daysLeft} 天${ym===curYM?'（含今天）':''}`:'這個月已結束'}</span></div></div>`;
-  }else{
-    bud=`<div class="dl-bud"><div class="dl-main">${mLabel}生活費已花 <b class="dl-left">${F(spent)}</b></div><div class="dl-sub"><span>到「預算設定」設定生活支出預算，就會顯示每天可花多少</span></div></div>`;
-  }
-  const dayEntries=(m&&m.daily||[]).filter(e=>e.d===dailyDate);
-  const dayTotal=dayEntries.reduce((a,e)=>a+(Number(e.amt)||0),0);
-  box.innerHTML=`
-    <div class="dl-head"><span class="dl-title">記一筆</span>
-      ${isToday?'':`<button type="button" class="qm-today" onclick="dailyDate=todayISO();renderDaily();renderDailyDetail()">回到今天</button>`}</div>
-    <div class="dl-nav">
-      <button type="button" class="qm-arrow" onclick="shiftDay(-1)" aria-label="前一天">‹</button>
-      <div class="dl-date" onclick="openDayPicker()">${dayLabel(dailyDate,true)}<small class="${isToday?'':'bk'}">${isToday?'今天':(dailyDate>now?'預記':'補記')}</small>
-        ${MONTH_INPUT_OK?`<input type="date" class="qm-input" id="dl-date" value="${dailyDate}" onclick="event.stopPropagation();try{this.showPicker()}catch(e){}" onchange="pickDay(this.value)">`:''}</div>
-      <button type="button" class="qm-arrow" onclick="shiftDay(1)" aria-label="後一天">›</button>
-    </div>
-    ${favHtml()}
-    <div class="dl-amt"><span>$</span><input id="dl-amt" inputmode="decimal" placeholder="0" value="${escAttr(dailyDraft.amt)}" oninput="dailyDraft.amt=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();addDaily();}"></div>
-    <div class="dl-chips">${cats.map(c=>`<button type="button" class="dl-chip${c.name===dailyCat?' on':''}" onclick="dailyCat='${escAttr(c.name).replace(/'/g,"\\'")}';dailySub='';renderDaily()">${escHtml(c.name)}</button>`).join('')}
-      <button type="button" class="dl-chip dl-manage" onclick="openDailyCats()">管理分類</button></div>
-    ${subs.length?`<div class="dl-subs">${subs.map(x=>`<button type="button" class="dl-sc${x===dailySub?' on':''}" onclick="dailySub=dailySub==='${escAttr(x).replace(/'/g,"\\'")}'?'':'${escAttr(x).replace(/'/g,"\\'")}';renderDaily()">${escHtml(x)}</button>`).join('')}</div>`:''}
-    <input class="dl-note" id="dl-note" placeholder="備註（選填）" value="${escAttr(dailyDraft.note)}" oninput="dailyDraft.note=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();addDaily();}">
-    <button type="button" class="btn btn-primary dl-add" onclick="addDaily()">記一筆</button>
-    ${bud}
-    ${dayEntries.length?`<div class="dl-today"><div class="dl-th"><span>${isToday?'今天':dayLabel(dailyDate)}</span><span>${F(dayTotal)}</span></div>${dayEntries.map(dailyEntryRow).join('')}</div>`:''}`;
+  const now=todayISO(),isToday=dailyDate===now,ym=isoToYM(dailyDate);
+  const v=calcEval(calc),hasOp=/[+−×÷]/.test(calc);
+  const m=store.monthly.find(x=>x.date===ym);const budget=lifeBudget(),left=budget-(m?Number(m.living)||0:0)-(isFinite(v)?v:0);
+  const q=s=>escAttr(s).replace(/'/g,"\\'");
+  const favs=favorites();
+  const K=(k,cls,lab)=>`<button type="button" class="k ${cls||''}" onclick="calcKey('${k}')">${lab||k}</button>`;
+  el.innerHTML=`<div class="sh-grab"></div>
+    <div class="sh-h"><span class="sh-t">記一筆</span>
+      <label class="sh-date"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18"/></svg>${isToday?'今天 ':(dailyDate>now?'預記 ':'補記 ')}${dayLabel(dailyDate)}<input type="date" value="${dailyDate}" onchange="sheetPickDay(this.value)" onclick="try{this.showPicker()}catch(e){}"></label>
+      <button type="button" class="sh-x" onclick="closeSheet()" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sh-expr">${hasOp?escHtml(calc).replace(/([+−×÷])/g,' $1 '):'&nbsp;'}</div>
+    <div class="sh-amt ${isNaN(v)?'neg':''}"><span>$</span>${isNaN(v)?'算式有誤':F(v||0)}</div>
+    <div class="sh-hint">${budget?`記到「生活支出」，${ym===todayYM()?'這個月':(+ym.slice(5))+'月'}${left>=0?'還能花 '+F(left):'會超支 '+F(-left)}`:'記到「生活支出」'}</div>
+    ${favs.length?`<div class="sh-fav"><span>常用</span>${favs.map((f,i)=>`<button type="button" onclick="sheetFav(${i})">${escHtml(f.sub||f.cat)} ${F(f.amt)}</button>`).join('')}</div>`:''}
+    <div class="sh-cats">${cats.map((c,i)=>`<button type="button" class="sc${c.name===dailyCat?' on':''}" onclick="dailyCat='${q(c.name)}';dailySub='';renderSheet()"><span class="sc-ic ic${i%5}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CAT_IC[c.name]||CAT_DEF}</svg></span>${escHtml(c.name)}</button>`).join('')}</div>
+    <div class="sh-subs">${subs.map(x=>`<button type="button" class="ss${x===dailySub?' on':''}" onclick="dailySub=dailySub==='${q(x)}'?'':'${q(x)}';renderSheet()">${escHtml(x)}</button>`).join('')}
+      <button type="button" class="ss ss-note${sheetNote||dailyDraft.note?' on2':''}" onclick="sheetNote=!sheetNote;renderSheet()">${dailyDraft.note?'備註：'+escHtml(dailyDraft.note.slice(0,8)):'備註'}</button>
+      <button type="button" class="ss ss-m" onclick="closeSheet();openDailyCats()">管理分類</button></div>
+    ${sheetNote?`<input class="sh-note" id="sh-note" placeholder="備註（選填）" value="${escAttr(dailyDraft.note||'')}" oninput="dailyDraft.note=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();sheetNote=false;renderSheet();}">`:''}
+    <div class="kp">${K('C','fn','清除')}${K('DEL','fn','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M13 10l4 4M17 10l-4 4"/></svg>')}${K('÷','op')}${K('×','op')}
+      ${K('7')}${K('8')}${K('9')}${K('−','op')}
+      ${K('4')}${K('5')}${K('6')}${K('+','op')}
+      ${K('1')}${K('2')}${K('3')}<button type="button" class="k ok" onclick="sheetSave()">記下</button>
+      ${K('00')}${K('0')}${K('=','op')}</div>`;
+  if(sheetNote){const n=document.getElementById('sh-note');if(n&&document.activeElement!==n)n.focus();}
 }
+document.addEventListener('keydown',e=>{
+  if(!sheetOpen)return;
+  if(e.target&&e.target.id==='sh-note')return;
+  const map={'*':'×','x':'×','/':'÷','-':'−','+':'+','=':'=','.':'.','Backspace':'DEL','Delete':'C'};
+  if(/^[0-9]$/.test(e.key)){e.preventDefault();calcKey(e.key);}
+  else if(map[e.key]){e.preventDefault();calcKey(map[e.key]);}
+  else if(e.key==='Enter'){e.preventDefault();sheetSave();}
+  else if(e.key==='Escape'){closeSheet();}
+});
 let detailMonth='';
 function shiftDetailMonth(n){detailMonth=ymAdd(detailMonth||todayYM(),n);renderDailyDetail();}
 function renderDailyDetail(){
@@ -2250,5 +2477,3 @@ function calcEndDate(start,remaining){
 </script>
 </body>
 </html>
-
-</body></html>
