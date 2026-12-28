@@ -654,6 +654,9 @@ body.sheet-on{overflow:hidden}
 .k.ok{grid-row:span 2;height:auto;background:var(--ac);color:#fff;font-size:17px;letter-spacing:.14em;font-weight:700}
 .toast{pointer-events:none;z-index:400}
 @media (max-width:899px){.toast{bottom:calc(96px + env(safe-area-inset-bottom,0))!important}}
+/* 連點不放大：手機點兩下按鈕不要縮放畫面（雙指縮放仍可用） */
+html,body,button,a,input,select,label,.k,.sheet,.sheet-bg,.tabbar,.cal,.cd{touch-action:manipulation}
+.k,.sc,.ss,.cd,.tb,.tb-plus,.fx-chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* 報表等其他頁 */
 .section-title{font-family:var(--art);font-size:20px}
 @media (max-width:899px){
