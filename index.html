@@ -230,7 +230,10 @@ td.editing-cell{padding:3px 4px}
 .sal-tbl th,.sal-tbl td{text-align:right}
 .sal-tbl th:first-child,.sal-tbl td:first-child{text-align:left;width:130px}
 .sal-tbl th:last-child,.sal-tbl td:last-child{width:150px}
-.sal-tbl td input{width:100%!important;max-width:110px}
+.sal-tbl td input{width:100%!important;max-width:110px;min-width:0}
+.sal-tbl th.sal-y{white-space:nowrap}
+.sal-del{cursor:pointer;color:var(--rd);font-size:13px;margin-left:6px;padding:2px 4px}
+.sal-tbl td{white-space:nowrap}
 @media (max-width:640px){
   #tbl-sec{min-width:820px}
   body.editing #tbl-sec{min-width:880px}
@@ -1414,8 +1417,9 @@ function renderSalary(){
 
   // ── Comparison table ──
   const allNames=[...new Set(ss.flatMap(s=>s.items.map(i=>i.name)))];
-  let tbl=`<div class="tbl-wrap"><table class="sal-tbl"><thead><tr><th style="text-align:left">項目</th>`;
-  ss.forEach((s,si)=>{tbl+=`<th>${s.year}年${editMode?` <span style="cursor:pointer;color:var(--rd);font-size:14px;margin-left:4px" onclick="removeSalaryYear(${si})">✕</span>`:''}</th>`;});
+  const yW=editMode?124:108,fW=innerWidth<=640?100:130,lW=ss.length>=2?(innerWidth<=640?128:150):0;
+  let tbl=`<div class="tbl-wrap"><table class="sal-tbl" style="min-width:${fW+lW+ss.length*yW}px"><thead><tr><th style="text-align:left">項目</th>`;
+  ss.forEach((s,si)=>{tbl+=`<th class="sal-y" style="width:${yW}px">${s.year}年${editMode?`<span class="sal-del" onclick="removeSalaryYear(${si})" title="刪除這一年">✕</span>`:''}</th>`;});
   if(ss.length>=2)tbl+=`<th>調幅</th>`;
   tbl+=`</tr></thead><tbody>`;
   allNames.forEach(name=>{
